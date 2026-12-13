@@ -1,0 +1,3 @@
+fonts/PlusJakartaSans-400/600/800.ttf: static instances of Plus Jakarta Sans (google/fonts, ofl/plusjakartasans), SIL Open Font License 1.1.
+assets/logo_gradient.png = saj-assets story/public/logo_saj.png ; assets/logo_white.png = same shape in white.
+Added 13/12/2026 so the carousel agent no longer needs Google Drive.
