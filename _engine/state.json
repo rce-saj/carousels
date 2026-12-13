@@ -1,1 +1,56 @@
-{"history":[],"used_photos":[]}
+{
+ "history": [
+  {
+   "date": "2026-12-21",
+   "slug": "study-abroad-on-your-cv",
+   "variant": "C",
+   "format": "numbered tips",
+   "topic": "study abroad on your CV and in job interviews",
+   "category": "Fin et retour",
+   "test": null,
+   "instagram_at": "2026-12-21T11:00:00+01:00",
+   "tiktok_at": "2026-12-21T18:00:00+01:00"
+  },
+  {
+   "date": "2026-12-23",
+   "slug": "speak-like-a-local",
+   "variant": "B",
+   "format": "myth vs truth",
+   "topic": "learning the local language abroad",
+   "category": "V\u00e9cu sur place",
+   "test": "t-question-cover",
+   "instagram_at": "2026-12-23T11:00:00+01:00",
+   "tiktok_at": "2026-12-23T18:00:00+01:00"
+  },
+  {
+   "date": "2026-12-26",
+   "slug": "inside-the-journal-quiet-week",
+   "variant": "C",
+   "format": "inside the journal",
+   "topic": "inside the journal",
+   "category": "Produit journal",
+   "test": null,
+   "instagram_at": "2026-12-26T11:00:00+01:00",
+   "tiktok_at": "2026-12-26T18:00:00+01:00"
+  },
+  {
+   "date": "2026-12-27",
+   "slug": "goodbyes-that-count",
+   "variant": "A",
+   "format": "do vs don't",
+   "topic": "saying goodbye at the end of a semester abroad",
+   "category": "V\u00e9cu sur place",
+   "test": "t-question-cover",
+   "instagram_at": "2026-12-27T11:00:00+01:00",
+   "tiktok_at": "2026-12-27T18:00:00+01:00"
+  }
+ ],
+ "used_photos": [
+  "saj-assets:story/public/m_uni.jpg",
+  "saj-assets:reels/tests/photo_c.jpg",
+  "saj-assets:story/public/m_coins.jpg",
+  "saj-assets:story/public/7129.jpg",
+  "saj-assets:story/public/6151.jpg",
+  "saj-assets:story/public/m_hug.jpg"
+ ]
+}
