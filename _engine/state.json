@@ -17,7 +17,7 @@
    "variant": "B",
    "format": "myth vs truth",
    "topic": "learning the local language abroad",
-   "category": "V\u00e9cu sur place",
+   "category": "Vécu sur place",
    "test": "t-question-cover",
    "instagram_at": "2026-12-23T11:00:00+01:00",
    "tiktok_at": "2026-12-23T18:00:00+01:00"
@@ -39,10 +39,65 @@
    "variant": "A",
    "format": "do vs don't",
    "topic": "saying goodbye at the end of a semester abroad",
-   "category": "V\u00e9cu sur place",
+   "category": "Vécu sur place",
    "test": "t-question-cover",
    "instagram_at": "2026-12-27T11:00:00+01:00",
    "tiktok_at": "2026-12-27T18:00:00+01:00"
+  },
+  {
+   "date": "2026-12-28",
+   "slug": "end-of-semester-checklist",
+   "variant": "C",
+   "format": "checklist",
+   "topic": "end of semester checklist before leaving the host city",
+   "category": "Fin et retour",
+   "test": null,
+   "instagram_at": null,
+   "tiktok_at": "2026-12-28T18:00:00+01:00"
+  },
+  {
+   "date": "2026-12-29",
+   "slug": "stay-safe-abroad",
+   "variant": "B",
+   "format": "numbered tips",
+   "topic": "staying safe while studying abroad",
+   "category": "Pratique départ",
+   "test": null,
+   "instagram_at": null,
+   "tiktok_at": "2026-12-29T18:00:00+01:00"
+  },
+  {
+   "date": "2026-12-31",
+   "slug": "erasmus-part-two",
+   "variant": "C",
+   "format": "expectation vs reality",
+   "topic": "starting the second semester of a year abroad",
+   "category": "Vécu sur place",
+   "test": "t-question-cover",
+   "instagram_at": null,
+   "tiktok_at": "2026-12-31T18:00:00+01:00"
+  },
+  {
+   "date": "2027-01-01",
+   "slug": "new-year-reflection",
+   "variant": "A",
+   "format": "numbered tips",
+   "topic": "writing a study abroad reflection",
+   "category": "Produit journal",
+   "test": null,
+   "instagram_at": null,
+   "tiktok_at": "2027-01-01T18:00:00+01:00"
+  },
+  {
+   "date": "2027-01-03",
+   "slug": "new-city-in-january",
+   "variant": "C",
+   "format": "do vs don't",
+   "topic": "arriving in a new city for the spring semester",
+   "category": "Vécu sur place",
+   "test": "t-question-cover",
+   "instagram_at": null,
+   "tiktok_at": "2027-01-03T18:00:00+01:00"
   }
  ],
  "used_photos": [
@@ -51,6 +106,14 @@
   "saj-assets:story/public/m_coins.jpg",
   "saj-assets:story/public/7129.jpg",
   "saj-assets:story/public/6151.jpg",
-  "saj-assets:story/public/m_hug.jpg"
+  "saj-assets:story/public/m_hug.jpg",
+  "unsplash:TVllFyGaLEA",
+  "unsplash:IHDS6zf3unQ",
+  "unsplash:WHxNNtgWtu8",
+  "unsplash:ocb4ft1qyjA",
+  "unsplash:bPSv_fc_l_Y",
+  "unsplash:u8SJfvk02GQ",
+  "unsplash:Ga_hdl-iNpM",
+  "unsplash:LTAjlcRQcOY"
  ]
 }
