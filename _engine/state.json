@@ -53,6 +53,19 @@
    "category": "Fin et retour",
    "test": null,
    "instagram_at": null,
+   "tiktok_at": null,
+   "note": "replaced on TikTok by the checklist campaign carousel (Sullivan ok 2026-12-21)"
+  },
+  {
+   "date": "2026-12-28",
+   "slug": "checklist-first-four-things",
+   "variant": "C",
+   "format": "numbered tips",
+   "topic": "departure checklist campaign: four things to do in the last 3 weeks",
+   "category": "Avant le départ",
+   "test": null,
+   "campaign": "checklist",
+   "instagram_at": "2026-12-28T11:00:00+01:00",
    "tiktok_at": "2026-12-28T18:00:00+01:00"
   },
   {
@@ -114,6 +127,8 @@
   "unsplash:bPSv_fc_l_Y",
   "unsplash:u8SJfvk02GQ",
   "unsplash:Ga_hdl-iNpM",
-  "unsplash:LTAjlcRQcOY"
+  "unsplash:LTAjlcRQcOY",
+  "unsplash:OZwx40i5ZH0",
+  "unsplash:X3R0clzlJyU"
  ]
 }

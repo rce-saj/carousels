@@ -5,6 +5,10 @@ Spec: {"variant":"A|B|C","out":"folder","pill":"GOING ABROAD","cover_title":"Tex
  "slides":[{"kicker":"01","title":"...","body":"..."} x4],"prompt":"Question for the comments?",
  "cta_title":"Text with *highlight*" (closing-slide headline, must be written fresh per carousel
  and tied to its topic — never reuse the same line across carousels),
+ "cta_body":"sentence under the headline" (optional, default = the journal tagline),
+ "cta_lines":["bold line", "bold line"] (optional, 0 to 2 lines, default = Write. Evolve. / Retrospect on yourself.),
+ "cta_button":"Comment CHECKLIST" (optional, default "Link in bio"; Instagram can use a comment keyword,
+ TikTok must keep "Link in bio": TikTok cannot DM on a comment),
  "photo_cover":"path.jpg" (C only),"photo_prompt":"path.jpg",
  "platform":"instagram" (default) | "tiktok" — tiktok drops the baked-in page dots (native on
  that platform) and reserves extra clearance at the bottom (caption/username/sound bar) and,
@@ -436,40 +440,60 @@ def prompt_slide(spec):
     y1 = s(H - 64 - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0)); y0 = y1 - card_h
     rrect(img, (64, y0 / S, W - 64, y1 / S), 40, WHITE, shadow=True)
     x = s(64 + 56); y = y0 + s(48)
-    pill(img, 'TELL US IN THE COMMENTS', x, y, 22, 'gradient'); y += ph + s(20)
+    # Optional spec keys (defaults = the historical texts): prompt_pill, prompt_label, and
+    # prompt_arrow ('down' towards the comments, or 'right' towards the next slide). Use them when
+    # the only comment the post should ask for is a keyword (e.g. Instagram "Comment CHECKLIST").
+    pill(img, spec.get('prompt_pill', 'TELL US IN THE COMMENTS'), x, y, 22, 'gradient'); y += ph + s(20)
     draw_block(img, q, x, y, INK); y += q['h'] + s(20)
-    d = ImageDraw.Draw(img); label = 'Drop your answer below'
+    d = ImageDraw.Draw(img); label = spec.get('prompt_label', 'Drop your answer below')
     d.text((x, y), label, font=f30, fill=(107, 107, 107))
-    arrow(d, x + f30.getlength(label) + s(12), y + s(6), s(26), (107, 107, 107), down=True)
+    arrow(d, x + f30.getlength(label) + s(12), y + s(6), s(26), (107, 107, 107), down=spec.get('prompt_arrow', 'down') != 'right')
     return img
+
+CTA_BODY = 'The guided journal to capture every moment.'
+CTA_LINES = ('Write. Evolve.', 'Retrospect on yourself.')
+CTA_BUTTON = 'Link in bio'
+def cta_parts(spec):
+    """Closing-slide texts. Defaults are the historical ones, so a spec without these keys renders exactly as before."""
+    lines = spec.get('cta_lines', CTA_LINES)
+    if len(lines) > 2: raise SystemExit('cta_lines: 2 lines at most')
+    return spec.get('cta_body', CTA_BODY), list(lines), spec.get('cta_button', CTA_BUTTON)
 
 def cta_ab(v, spec):
     img = ab_base(v); col = INK
     bodyc = BODY if v == 'A' else INK
     m = rm(spec)
+    body, lines, btn = cta_parts(spec)
+    # (kind, value): 'logo' height, 'gap', 'title', 'body', 'line', 'btn' height
     def mk(k):
-        return [s(340 * k), 48 * k, text_block(92 * k, 800, 1.08, spec['cta_title'], 904 - m), 48 * k,
-                text_block(46 * k, 400, 1.35, 'The guided journal to capture every moment.', 760 - m), 18 * k,
-                text_block(58 * k, 800, 1.1, 'Write. Evolve.', 904 - m, False), 18 * k,
-                text_block(58 * k, 800, 1.1, 'Retrospect on yourself.', 904 - m, False), 48 * k, s(30 * 2 + 36 * 1.3)]
+        out = [('logo', 340 * k), ('gap', 48 * k), ('title', text_block(92 * k, 800, 1.08, spec['cta_title'], 904 - m)), ('gap', 48 * k),
+               ('body', text_block(46 * k, 400, 1.35, body, 760 - m))]
+        for ln in lines:
+            out += [('gap', 18 * k), ('line', text_block(58 * k, 800, 1.1, ln, 904 - m, False))]
+        out += [('gap', 48 * k), ('btn', 30 * 2 + 36 * 1.3)]
+        return out
     safe_h = H - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0)
-    blocks, total = fit(lambda k: [b if isinstance(b, dict) else (b / S if i in (0, 10) else b) for i, b in enumerate(mk(k))], safe_h - 160)
+    k = 1.0
+    while True:   # same shrink steps as fit()
+        parts = mk(k); total = sum(val['h'] if isinstance(val, dict) else s(val) for _, val in parts)
+        if total <= s(safe_h - 160) or k < 0.55: break
+        k *= 0.94
     # Centre on the true canvas middle, then clamp to the TikTok-safe band: centring within
     # [0, safe_h] alone leaves the reserved margin as pure extra weight at the very bottom,
     # since it sits outside the centred band entirely (the same imbalance content_ab had).
     y = place(total, 0, safe_h, H / 2)
     if v == 'B': veil(img, W / 2, (y + total / 2) / S)
-    for i, b in enumerate(blocks):
-        if i == 0:
-            _, lh = paste_logo(img, 'gradient' if v == 'A' else 'white', b, cx=W / 2, top=y / S); y += lh
-        elif i == 10:
-            bw = font(36, 600).getlength('Link in bio') + s(120)
-            button(img, 'Link in bio', s(W / 2) - bw / 2, y, 36, 30, 60, INK, WHITE)
-        elif isinstance(b, dict):
-            c = bodyc if i == 4 else col
-            if v == 'B' and i in (4, 6, 8): c = WHITE   # B: on the gradient only the headline stays black
-            y += draw_block(img, b, 0, y, c, 'gradient' if v == 'A' else 'plain', 'center', W)
-        else: y += s(b)
+    for kind, val in parts:
+        if kind == 'logo':
+            _, lh = paste_logo(img, 'gradient' if v == 'A' else 'white', val, cx=W / 2, top=y / S); y += lh
+        elif kind == 'btn':
+            bw = font(36, 600).getlength(btn) + s(120)
+            button(img, btn, s(W / 2) - bw / 2, y, 36, 30, 60, INK, WHITE)
+        elif kind == 'gap': y += s(val)
+        else:
+            c = bodyc if kind == 'body' else col
+            if v == 'B' and kind in ('body', 'line'): c = WHITE   # B: on the gradient only the headline stays black
+            y += draw_block(img, val, 0, y, c, 'gradient' if v == 'A' else 'plain', 'center', W)
     return img
 
 def cover_c(spec):
@@ -535,29 +559,31 @@ def content_c(spec, idx, k, box, dots_on=True):
 def cta_c(spec):
     img = c_card_base(7, spec)
     m = rm(spec)
+    body, lines, btn = cta_parts(spec)
     def mk(k):
-        return [300 * k, 44 * k, text_block(84 * k, 800, 1.08, spec['cta_title'], 824 - m), 44 * k,
-                text_block(42 * k, 400, 1.35, 'The guided journal to capture every moment.', 700 - m), 16 * k,
-                text_block(54 * k, 800, 1.1, 'Write. Evolve.', 824 - m, False), 16 * k,
-                text_block(54 * k, 800, 1.1, 'Retrospect on yourself.', 824 - m, False), 44 * k, 28 * 2 + 34 * 1.3]
-    raw = mk(1)
-    def tot(bl): return sum(b['h'] if isinstance(b, dict) else s(b) for b in bl)
+        out = [('logo', 300 * k), ('gap', 44 * k), ('title', text_block(84 * k, 800, 1.08, spec['cta_title'], 824 - m)), ('gap', 44 * k),
+               ('body', text_block(42 * k, 400, 1.35, body, 700 - m))]
+        for ln in lines:
+            out += [('gap', 16 * k), ('line', text_block(54 * k, 800, 1.1, ln, 824 - m, False))]
+        out += [('gap', 44 * k), ('btn', 28 * 2 + 34 * 1.3)]
+        return out
+    def tot(bl): return sum(v['h'] if isinstance(v, dict) else s(v) for _, v in bl)
     card_bottom = H - 64 - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0)
     safe_h = H - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0)
-    k = 1.0; bl = raw
+    k = 1.0; bl = mk(1)
     while tot(bl) > s(safe_h - 128 - 160) and k > 0.6: k *= 0.94; bl = mk(k)
     # Centre within the card's own bounds (64..card_bottom), not [0, safe_h] — same fix as
     # cta_ab, so the TikTok-shrunk card doesn't dump all its extra bottom margin as visible gap.
     y = place(tot(bl), 64, card_bottom, (64 + card_bottom) / 2)
-    for i, b in enumerate(bl):
-        if i == 0:
-            _, lh = paste_logo(img, 'gradient', b, cx=W / 2, top=y / S); y += lh
-        elif i == 10:
-            bw = font(34, 600).getlength('Link in bio') + s(112)
-            button(img, 'Link in bio', s(W / 2) - bw / 2, y, 34, 28, 56, INK, WHITE)
-        elif isinstance(b, dict):
-            y += draw_block(img, b, 0, y, BODY if i == 4 else INK, 'gradient', 'center', W)
-        else: y += s(b)
+    for kind, val in bl:
+        if kind == 'logo':
+            _, lh = paste_logo(img, 'gradient', val, cx=W / 2, top=y / S); y += lh
+        elif kind == 'btn':
+            bw = font(34, 600).getlength(btn) + s(112)
+            button(img, btn, s(W / 2) - bw / 2, y, 34, 28, 56, INK, WHITE)
+        elif kind == 'gap': y += s(val)
+        else:
+            y += draw_block(img, val, 0, y, BODY if kind == 'body' else INK, 'gradient', 'center', W)
     return img
 
 def main(path):

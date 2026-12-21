@@ -1,0 +1,39 @@
+{
+ "variant": "C",
+ "pill": "BEFORE YOU GO",
+ "cover_title": "Erasmus in *January?* Do these 4 things first",
+ "slides": [
+  {
+   "kicker": "01",
+   "title": "Tell your bank",
+   "body": "Say where you are going and for how long, so your card is not blocked on day one. Carry two cards and keep them in different places."
+  },
+  {
+   "kicker": "02",
+   "title": "Sort your phone",
+   "body": "Unlock it for a foreign SIM. Keep access to your home number: bank and login codes still land there."
+  },
+  {
+   "kicker": "03",
+   "title": "See your doctor",
+   "body": "Dentist too. Get prescriptions with the generic names, and enough medicine for the first weeks. Staying in Europe? Order your European Health Insurance Card."
+  },
+  {
+   "kicker": "04",
+   "title": "Pack your hand luggage first",
+   "body": "Documents, glasses and medicines travel with you, never in the hold. Weigh your suitcase the day before."
+  }
+ ],
+ "prompt": "Where are you going in January?",
+ "cta_title": "Want the *full* checklist?",
+ "photo_cover": "/home/user/work/photos/munich.jpg",
+ "photo_prompt": "/home/user/work/photos/krumlov.jpg",
+ "platform": "tiktok",
+ "out": "tt",
+ "cta_body": "Everything to sort before you leave, section by section.",
+ "cta_lines": [
+  "50 things to tick.",
+  "One free PDF."
+ ],
+ "cta_button": "Link in bio"
+}
