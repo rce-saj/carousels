@@ -1,0 +1,40 @@
+{
+ "variant": "C",
+ "pill": "MONEY",
+ "cover_title": "Erasmus money?\n*4 checks* to do",
+ "slides": [
+  {
+   "kicker": "01",
+   "title": "Check your fees abroad",
+   "body": "Card payments, cash withdrawals and currency conversion. Ask your bank before you leave, not after the first statement."
+  },
+  {
+   "kicker": "02",
+   "title": "Carry two cards",
+   "body": "On two different networks, kept in two different places. If one is lost or blocked, you still have the other."
+  },
+  {
+   "kicker": "03",
+   "title": "Bring cash for day one",
+   "body": "A little local cash covers transport, food and a SIM card while you settle in."
+  },
+  {
+   "kicker": "04",
+   "title": "Know your grant date",
+   "body": "Check the date your grant or pay arrives, so your first month is covered."
+  }
+ ],
+ "photo_cover": "/home/user/work/photos/cand/italy-street.jpg",
+ "photo_prompt": "/home/user/work/photos/cand/bike-wall.jpg",
+ "cta_title": "Money is one section of *seven*",
+ "cta_body": "Everything to sort before you leave, section by section.",
+ "cta_lines": [
+  "50 things to tick.",
+  "One free PDF."
+ ],
+ "logo_prompt": "scrim",
+ "platform": "tiktok",
+ "out": "2027-01-01_checklist-money/tt",
+ "prompt": "Which card do you use abroad?",
+ "cta_button": "Link in bio"
+}

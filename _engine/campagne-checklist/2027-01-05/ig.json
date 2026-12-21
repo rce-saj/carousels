@@ -1,0 +1,42 @@
+{
+ "variant": "C",
+ "pill": "PHONE AND SIM",
+ "cover_title": "Erasmus phone plan? Read *this* first",
+ "slides": [
+  {
+   "kicker": "01",
+   "title": "Check your roaming",
+   "body": "EU roaming works like home for short trips. Long stays can hit fair use limits, so read your plan."
+  },
+  {
+   "kicker": "02",
+   "title": "Local SIM or eSIM?",
+   "body": "Compare them if you stay more than a few weeks. Unlock your phone first so it accepts a foreign SIM."
+  },
+  {
+   "kicker": "03",
+   "title": "Keep your home number",
+   "body": "Bank and login codes still land there. Losing access can lock you out of your accounts."
+  },
+  {
+   "kicker": "04",
+   "title": "Download before you fly",
+   "body": "Offline maps of your city, a translation app with the language pack, and local transport apps."
+  }
+ ],
+ "photo_cover": "/home/user/work/photos/cand/malta-dome.jpg",
+ "photo_prompt": "/home/user/work/photos/desk.jpg",
+ "cta_title": "Phone sorted. *What is left?*",
+ "cta_body": "Everything to sort before you leave, section by section.",
+ "cta_lines": [
+  "50 things to tick.",
+  "One free PDF."
+ ],
+ "platform": "instagram",
+ "out": "2027-01-05_checklist-phone/ig",
+ "prompt": "Is your phone unlocked yet?",
+ "prompt_pill": "QUICK CHECK",
+ "prompt_label": "The full checklist is next",
+ "prompt_arrow": "right",
+ "cta_button": "Comment CHECKLIST"
+}

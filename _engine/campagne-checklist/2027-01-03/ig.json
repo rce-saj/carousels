@@ -1,0 +1,42 @@
+{
+ "variant": "C",
+ "pill": "GOING ABROAD",
+ "cover_title": "Arriving in a *new* city in January?",
+ "slides": [
+  {
+   "kicker": "DO",
+   "title": "Join the welcome events",
+   "body": "Spring arrivals get their own welcome days. Go to the first one, even if you feel tired."
+  },
+  {
+   "kicker": "DON'T",
+   "title": "Wait for friends to find you",
+   "body": "Groups from September are still open. Say yes to the first coffee invite."
+  },
+  {
+   "kicker": "DO",
+   "title": "Walk your new routes",
+   "body": "Find the way to campus, the supermarket and the station on your first weekend."
+  },
+  {
+   "kicker": "DON'T",
+   "title": "Compare it to autumn",
+   "body": "Your story starts now. Write down your first week so you remember how it felt."
+  }
+ ],
+ "photo_cover": "/home/user/work/photos/cand/clock-alley-light.jpg",
+ "photo_prompt": "/home/user/work/photos/cand/park-path.jpg",
+ "cta_title": "Your first week has a *checklist*",
+ "cta_body": "From your papers to your first week, section by section.",
+ "cta_lines": [
+  "50 things to tick.",
+  "One free PDF."
+ ],
+ "platform": "instagram",
+ "out": "2027-01-03_new-city-in-january/ig",
+ "prompt": "Ready for your first week?",
+ "prompt_pill": "QUICK CHECK",
+ "prompt_label": "The full checklist is next",
+ "prompt_arrow": "right",
+ "cta_button": "Comment CHECKLIST"
+}

@@ -80,6 +80,19 @@
    "tiktok_at": "2026-12-29T18:00:00+01:00"
   },
   {
+   "date": "2026-12-30",
+   "slug": "checklist-documents",
+   "variant": "C",
+   "format": "numbered tips",
+   "topic": "departure checklist campaign: the papers to have before leaving",
+   "category": "Avant le départ",
+   "test": null,
+   "campaign": "checklist",
+   "instagram_at": "2026-12-30T11:00:00+01:00",
+   "tiktok_at": "2026-12-31T18:00:00+01:00",
+   "note": "planned (Sullivan ok 2026-12-21), scheduled in Buffer by batches; not in Buffer yet"
+  },
+  {
    "date": "2026-12-31",
    "slug": "erasmus-part-two",
    "variant": "C",
@@ -102,6 +115,19 @@
    "tiktok_at": "2027-01-01T18:00:00+01:00"
   },
   {
+   "date": "2027-01-01",
+   "slug": "checklist-money",
+   "variant": "C",
+   "format": "numbered tips",
+   "topic": "departure checklist campaign: money and bank cards",
+   "category": "Avant le départ",
+   "test": null,
+   "campaign": "checklist",
+   "instagram_at": "2027-01-01T11:00:00+01:00",
+   "tiktok_at": null,
+   "note": "planned (Sullivan ok 2026-12-21), scheduled in Buffer by batches; not in Buffer yet"
+  },
+  {
    "date": "2027-01-03",
    "slug": "new-city-in-january",
    "variant": "C",
@@ -109,8 +135,88 @@
    "topic": "arriving in a new city for the spring semester",
    "category": "Vécu sur place",
    "test": "t-question-cover",
-   "instagram_at": null,
-   "tiktok_at": "2027-01-03T18:00:00+01:00"
+   "instagram_at": "2027-01-03T11:00:00+01:00",
+   "tiktok_at": "2027-01-03T18:00:00+01:00",
+   "campaign": "checklist",
+   "note": "Instagram version made for the checklist campaign (CTA Comment CHECKLIST); planned, not in Buffer yet"
+  },
+  {
+   "date": "2027-01-05",
+   "slug": "checklist-phone",
+   "variant": "C",
+   "format": "numbered tips",
+   "topic": "departure checklist campaign: phone and SIM",
+   "category": "Avant le départ",
+   "test": null,
+   "campaign": "checklist",
+   "instagram_at": "2027-01-05T11:00:00+01:00",
+   "tiktok_at": "2027-01-05T18:00:00+01:00",
+   "note": "planned (Sullivan ok 2026-12-21), scheduled in Buffer by batches; not in Buffer yet"
+  },
+  {
+   "date": "2027-01-07",
+   "slug": "checklist-health",
+   "variant": "C",
+   "format": "numbered tips",
+   "topic": "departure checklist campaign: health and insurance",
+   "category": "Avant le départ",
+   "test": null,
+   "campaign": "checklist",
+   "instagram_at": "2027-01-07T11:00:00+01:00",
+   "tiktok_at": "2027-01-07T18:00:00+01:00",
+   "note": "planned (Sullivan ok 2026-12-21), scheduled in Buffer by batches; not in Buffer yet"
+  },
+  {
+   "date": "2027-01-09",
+   "slug": "checklist-housing",
+   "variant": "C",
+   "format": "numbered tips",
+   "topic": "departure checklist campaign: housing and scams",
+   "category": "Avant le départ",
+   "test": null,
+   "campaign": "checklist",
+   "instagram_at": "2027-01-09T11:00:00+01:00",
+   "tiktok_at": "2027-01-09T18:00:00+01:00",
+   "note": "planned (Sullivan ok 2026-12-21), scheduled in Buffer by batches; not in Buffer yet"
+  },
+  {
+   "date": "2027-01-11",
+   "slug": "checklist-packing",
+   "variant": "C",
+   "format": "numbered tips",
+   "topic": "departure checklist campaign: packing",
+   "category": "Avant le départ",
+   "test": null,
+   "campaign": "checklist",
+   "instagram_at": "2027-01-11T11:00:00+01:00",
+   "tiktok_at": "2027-01-11T18:00:00+01:00",
+   "note": "planned (Sullivan ok 2026-12-21), scheduled in Buffer by batches; not in Buffer yet"
+  },
+  {
+   "date": "2027-01-13",
+   "slug": "checklist-first-week",
+   "variant": "C",
+   "format": "numbered tips",
+   "topic": "departure checklist campaign: first week abroad",
+   "category": "Avant le départ",
+   "test": null,
+   "campaign": "checklist",
+   "instagram_at": "2027-01-13T11:00:00+01:00",
+   "tiktok_at": "2027-01-13T18:00:00+01:00",
+   "note": "planned (Sullivan ok 2026-12-21), scheduled in Buffer by batches; not in Buffer yet"
+  },
+  {
+   "date": "2027-01-15",
+   "slug": "checklist-last-check",
+   "variant": "C",
+   "format": "checklist",
+   "topic": "departure checklist campaign: last check before leaving this weekend",
+   "category": "Avant le départ",
+   "test": null,
+   "campaign": "checklist",
+   "instagram_at": "2027-01-15T11:00:00+01:00",
+   "tiktok_at": "2027-01-15T18:00:00+01:00",
+   "note": "planned (Sullivan ok 2026-12-21), scheduled in Buffer by batches; not in Buffer yet"
   }
  ],
  "used_photos": [
@@ -129,6 +235,21 @@
   "unsplash:Ga_hdl-iNpM",
   "unsplash:LTAjlcRQcOY",
   "unsplash:OZwx40i5ZH0",
-  "unsplash:X3R0clzlJyU"
+  "unsplash:X3R0clzlJyU",
+  "unsplash:C4H0uKUp4kw",
+  "unsplash:DOb4hK1MxhE",
+  "unsplash:-cUASDtL5EI",
+  "unsplash:QgjNdZH0hTI",
+  "unsplash:b8h25oRs89Y",
+  "unsplash:05Jjd1A3cOE",
+  "unsplash:bZeuE3F8730",
+  "unsplash:347cJVANFgg",
+  "unsplash:ABohRftG_Os",
+  "unsplash:TcoIkb2vS-8",
+  "unsplash:cDTKjvIJ-Ic",
+  "unsplash:QfE2FAW_oPI",
+  "unsplash:ju27UTr0alY",
+  "unsplash:GvSWLKxdfuM",
+  "unsplash:GEZGNLUCdnU"
  ]
 }

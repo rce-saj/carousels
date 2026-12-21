@@ -1,0 +1,40 @@
+{
+ "variant": "C",
+ "pill": "FIRST WEEK",
+ "cover_title": "Erasmus week one? *Start here*",
+ "slides": [
+  {
+   "kicker": "01",
+   "title": "Join the groups",
+   "body": "Student associations, class chats, the international office. Say yes to invitations, you can slow down later."
+  },
+  {
+   "kicker": "02",
+   "title": "Sort the basics",
+   "body": "Student card, transport pass and local SIM. Get them in your first days."
+  },
+  {
+   "kicker": "03",
+   "title": "Register your address",
+   "body": "With the local authorities, if your host country asks for it. The international office can tell you how."
+  },
+  {
+   "kicker": "04",
+   "title": "Write down your first days",
+   "body": "Your first impressions, as they are. In a few months you will not remember them the same way."
+  }
+ ],
+ "photo_cover": "/home/user/carousels/_engine/journal-voyage/amsterdam-velo.jpg",
+ "photo_prompt": "/home/user/work/photos/cand2/paris-couple.jpg",
+ "cta_title": "Week one, *ticked off*",
+ "cta_body": "From your papers to your first week, section by section.",
+ "cta_lines": [
+  "50 things to tick.",
+  "One free PDF."
+ ],
+ "cover_style": "photo",
+ "platform": "tiktok",
+ "out": "2027-01-13_checklist-first-week/tt",
+ "prompt": "Which city are you landing in?",
+ "cta_button": "Link in bio"
+}

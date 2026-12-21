@@ -1,0 +1,40 @@
+{
+ "variant": "C",
+ "pill": "HOUSING",
+ "cover_title": "Erasmus housing?\nSpot the *scams*",
+ "slides": [
+  {
+   "kicker": "01",
+   "title": "See it before you pay",
+   "body": "No deposit until you have seen the place, in person or on a live video call. Scams target students."
+  },
+  {
+   "kicker": "02",
+   "title": "Ask your host university",
+   "body": "The international office often has a list of trusted housing. Ask them first."
+  },
+  {
+   "kicker": "03",
+   "title": "Read the contract",
+   "body": "Check the notice period and how the deposit comes back. Ask what is included: bills, internet, furniture."
+  },
+  {
+   "kicker": "04",
+   "title": "Take dated photos",
+   "body": "Photograph every room when you arrive and send the photos to your landlord."
+  }
+ ],
+ "photo_cover": "/home/user/work/photos/bedroom.jpg",
+ "photo_prompt": "/home/user/work/photos/bedroom-desk-light.jpg",
+ "cta_title": "Keys next? See the *full list*",
+ "cta_body": "Everything to sort before you leave, section by section.",
+ "cta_lines": [
+  "50 things to tick.",
+  "One free PDF."
+ ],
+ "logo_cover": "scrim",
+ "platform": "tiktok",
+ "out": "2027-01-09_checklist-housing/tt",
+ "prompt": "Flatshare or student residence?",
+ "cta_button": "Link in bio"
+}

@@ -1,0 +1,44 @@
+{
+ "variant": "C",
+ "pill": "PACKING",
+ "cover_title": "Erasmus packing? *Hand luggage* first",
+ "slides": [
+  {
+   "kicker": "01",
+   "title": "Documents stay with you",
+   "body": "One folder with all your papers in your hand luggage, never in the hold. Glasses, lenses and medicines too."
+  },
+  {
+   "kicker": "02",
+   "title": "Pack for two seasons",
+   "body": "The one you arrive in and the one you leave in. Add one smart outfit for presentations and events."
+  },
+  {
+   "kicker": "03",
+   "title": "Bring a piece of home",
+   "body": "Photos, a small object, a family recipe. And a small gift for your flatmates or host family."
+  },
+  {
+   "kicker": "04",
+   "title": "Weigh your suitcase",
+   "body": "Check the airline limits the day before, not at the airport."
+  }
+ ],
+ "photo_cover": "/home/user/work/photos/suitcase-room.jpg",
+ "photo_prompt": "/home/user/work/photos/cand/group-walk.jpg",
+ "cta_title": "Do not pack without *this list*",
+ "cta_body": "Everything to sort before you leave, section by section.",
+ "cta_lines": [
+  "50 things to tick.",
+  "One free PDF."
+ ],
+ "cover_style": "photo",
+ "cover_logo": "white",
+ "platform": "instagram",
+ "out": "2027-01-11_checklist-packing/ig",
+ "prompt": "Is your hand luggage ready?",
+ "prompt_pill": "QUICK CHECK",
+ "prompt_label": "The full checklist is next",
+ "prompt_arrow": "right",
+ "cta_button": "Comment CHECKLIST"
+}

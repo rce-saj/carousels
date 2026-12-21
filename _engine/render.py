@@ -10,6 +10,12 @@ Spec: {"variant":"A|B|C","out":"folder","pill":"GOING ABROAD","cover_title":"Tex
  "cta_button":"Comment CHECKLIST" (optional, default "Link in bio"; Instagram can use a comment keyword,
  TikTok must keep "Link in bio": TikTok cannot DM on a comment),
  "photo_cover":"path.jpg" (C only),"photo_prompt":"path.jpg",
+ Optional: "\n" in cover_title forces a line break (C covers shrink until each forced line fits);
+ "cover_style":"photo" (C only: whole photo visible, title in a slim bar on top, for the journal-en-voyage photos),
+ "cover_logo":"white|gradient" (photo covers only: small logo under the bar when the photo does not show the journal),
+ "logo_cover" / "logo_prompt":"scrim" (white logo over a soft dark corner veil, when the top-left of that photo is
+ too pale for the white logo alone) or "gradient" (coloured logo),
+ "prompt_pill", "prompt_label", "prompt_arrow":"down|right" (texts of the question slide),
  "platform":"instagram" (default) | "tiktok" — tiktok drops the baked-in page dots (native on
  that platform) and reserves extra clearance at the bottom (caption/username/sound bar) and,
  on cover_c, the right edge (avatar/like/comment/bookmark/share icon column)}
@@ -133,6 +139,18 @@ def paste_logo(img, which, h, right=None, top=None, cx=None, shadow=False, left=
     img.alpha_composite(lg, (x, y))
     return nw, nh
 
+def photo_logo(img, mode):
+    """Logo in the top-left corner of a photo slide. mode: 'white' (default look), 'gradient' (coloured logo),
+    or 'scrim' (white logo over a soft dark veil in the corner, for photos whose top-left is too pale)."""
+    if mode == 'scrim':
+        w, h = s(640), s(520)
+        yy, xx = np.mgrid[0:h, 0:w]
+        d = np.clip(1 - np.sqrt((xx / w) ** 2 + (yy / h) ** 2), 0, 1)
+        veil = np.zeros((h, w, 4), np.uint8); veil[..., 3] = (255 * 0.42 * d ** 1.6).astype(np.uint8)
+        img.alpha_composite(Image.fromarray(veil, 'RGBA'), (0, 0))
+    which = 'gradient' if mode == 'gradient' else 'white'
+    paste_logo(img, which, 170, left=64, top=64, shadow=(which == 'white'))
+
 def rrect(img, box, r, fill, shadow=False):
     if shadow:
         lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -188,8 +206,10 @@ def balanced(toks, f, maxw):
 def line_w(line, f): return sum(f.getlength(w) for w, _ in line) + f.getlength(' ') * (len(line) - 1)
 
 def text_block(size, weight, lh, text, maxw, balance=True):
-    f = font(size, weight); toks = tokens(text)
-    lines = balanced(toks, f, s(maxw)) if balance else wrap(toks, f, s(maxw))
+    f = font(size, weight); lines = []
+    for seg in text.split('\n'):   # a "\n" in a spec text forces a line break there
+        toks = tokens(seg)
+        if toks: lines += balanced(toks, f, s(maxw)) if balance else wrap(toks, f, s(maxw))
     return {'f': f, 'lines': lines, 'lh': s(size * lh), 'h': s(size * lh) * len(lines), 'size': size}
 
 def block_w(blk):
@@ -431,7 +451,7 @@ def prompt_slide(spec):
     # Same card-covers-the-bottom concern as cover_c, though the card here is usually smaller
     # (roughly the bottom third) -- still worth checking photo_prompt's subject isn't buried.
     img = photo_fill(spec['photo_prompt'])
-    paste_logo(img, 'white', 170, left=64, top=64, shadow=True)   # top-right = TikTok's 'n/7' counter
+    photo_logo(img, spec.get('logo_prompt', 'white'))   # top-right = TikTok's 'n/7' counter
     inner_w = W - 128 - 112 - rm(spec)
     q = text_block(56, 800, 1.15, spec['prompt'], inner_w)
     ph = s(22 * 0.55) * 2 + s(22 * 1.25)
@@ -496,16 +516,45 @@ def cta_ab(v, spec):
             y += draw_block(img, val, 0, y, c, 'gradient' if v == 'A' else 'plain', 'center', W)
     return img
 
+def cover_photo(spec):
+    """Photo-first cover (spec "cover_style": "photo", variant C only): the whole photo stays visible and the
+    title sits in a slim white bar at the top. Made for the "journal en voyage" photos, where the journal is in
+    the lower half and the usual card of cover_c would hide it. No logo: the journal in the photo carries the name."""
+    img = photo_fill(spec['photo_cover'])
+    maxw = W - 128 - 2 * 40 - rm(spec)
+    for size in (58, 54, 50, 46, 42):
+        t = text_block(size, 800, 1.12, spec['cover_title'], maxw, False)
+        if len(t['lines']) == 1: break
+    else:
+        t = text_block(46, 800, 1.12, spec['cover_title'], maxw)
+        if len(t['lines']) > 2: raise SystemExit('cover_title too long for a photo cover (2 lines at most)')
+    bw = block_w(t) + 2 * 40; bh = t['h'] / S + 2 * 26
+    rrect(img, (64, 64, 64 + bw, 64 + bh), 34, WHITE, shadow=True)
+    draw_block(img, t, s(64 + 40), s(64 + 26), INK)
+    if spec.get('cover_logo'):   # 'white' or 'gradient': a small logo under the bar, for photos that do not show the journal
+        paste_logo(img, spec['cover_logo'], 130, left=64 + 12, top=64 + bh + 22, shadow=(spec['cover_logo'] == 'white'))
+    y = s(H - 64 - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0)) - s(18 * 2 + 26 * 1.3)
+    if is_tiktok(spec): button(img, 'Swipe', s(64), y, 26, 18, 34, INK, WHITE, arrow_after=True)
+    else: button(img, 'Swipe', s(W - 64), y, 26, 18, 34, INK, WHITE, arrow_after=True, right_align=True)
+    return img
+
 def cover_c(spec):
+    if spec.get('cover_style') == 'photo': return cover_photo(spec)
     # The white card below covers roughly the bottom 40-45% of the frame (more on TikTok).
     # photo_cover's subject must read clearly in the TOP portion of the source image -- a
     # subject sitting in the lower half gets hidden almost entirely, leaving only unreadable
     # sky/background above the card. Check where the subject sits before picking a photo here.
     img = photo_fill(spec['photo_cover'])
-    paste_logo(img, 'white', 170, left=64, top=64, shadow=True)   # top-right is under Instagram's grid carousel icon
+    photo_logo(img, spec.get('logo_cover', 'white'))   # top-right is under Instagram's grid carousel icon
     inner = W - 128 - 112 - rm(spec)
-    blocks, _ = fit(lambda k: [text_block(104 * k, 800, 1.02, spec['cover_title'], inner)], 520)
-    t = blocks[0]; ph = s(24 * 0.55) * 2 + s(24 * 1.25); btn_h = s(18 * 2 + 26 * 1.3)
+    # Same shrink-to-fit as fit(); a title with forced breaks ("\n") also shrinks until each forced
+    # line stays on one line, so the break lands exactly where the spec puts it.
+    nseg = spec['cover_title'].count('\n') + 1; k = 1.0
+    while True:
+        t = text_block(104 * k, 800, 1.02, spec['cover_title'], inner)
+        if (t['h'] <= s(520) and (nseg == 1 or len(t['lines']) == nseg)) or k < 0.55: break
+        k *= 0.94
+    ph = s(24 * 0.55) * 2 + s(24 * 1.25); btn_h = s(18 * 2 + 26 * 1.3)
     card_h = s(48) + ph + s(24) + t['h'] + s(32) + s(2) + s(28) + btn_h + s(28)
     y1 = s(H - 64 - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0)); y0 = y1 - card_h
     rrect(img, (64, y0 / S, W - 64, y1 / S), 40, WHITE, shadow=True)

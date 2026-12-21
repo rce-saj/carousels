@@ -1,0 +1,39 @@
+{
+ "variant": "C",
+ "pill": "LAST CHECK",
+ "cover_title": "Erasmus this *weekend?* Last check",
+ "slides": [
+  {
+   "kicker": "01",
+   "title": "Papers in your hand luggage",
+   "body": "Passport or ID, acceptance letter and insurance certificate in one folder. Scans saved in the cloud."
+  },
+  {
+   "kicker": "02",
+   "title": "Bank and phone ready",
+   "body": "Your bank knows you are leaving. Two cards and a little local cash. Phone unlocked, offline maps downloaded."
+  },
+  {
+   "kicker": "03",
+   "title": "Plan the trip to your door",
+   "body": "From the airport or station to your room, with the address saved offline."
+  },
+  {
+   "kicker": "04",
+   "title": "Message home when you land",
+   "body": "A short message is enough. And keep 112 saved: it works across the EU."
+  }
+ ],
+ "photo_cover": "/home/user/work/photos/cand3/wing-c.jpg",
+ "photo_prompt": "/home/user/work/photos/cand2/red-train.jpg",
+ "cta_title": "Leave *nothing* behind",
+ "cta_body": "Everything to sort before you leave, section by section.",
+ "cta_lines": [
+  "50 things to tick.",
+  "One free PDF."
+ ],
+ "platform": "tiktok",
+ "out": "2027-01-15_checklist-last-check/tt",
+ "prompt": "Leaving this weekend or later?",
+ "cta_button": "Link in bio"
+}
