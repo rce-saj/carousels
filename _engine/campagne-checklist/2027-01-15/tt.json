@@ -1,6 +1,6 @@
 {
  "variant": "C",
- "pill": "LAST CHECK",
+ "pill": "BEFORE YOU GO",
  "cover_title": "Erasmus this weekend? *Last check*",
  "slides": [
   {
@@ -15,18 +15,18 @@
   },
   {
    "kicker": "03",
-   "title": "Get your phone ready",
-   "body": "Unlocked, charged, with offline maps of your city."
+   "title": "Save offline maps",
+   "body": "Download your new city before you leave, so you can find your way without data."
   },
   {
    "kicker": "04",
    "title": "Plan the trip to your door",
-   "body": "From the airport or station to your room, with the address saved offline."
+   "body": "From the airport or station to your room, with the time of the last bus or train."
   },
   {
    "kicker": "05",
-   "title": "Message home",
-   "body": "Send a short message when you land."
+   "title": "Share your trip",
+   "body": "Send someone at home your arrival time and new address."
   }
  ],
  "photo_cover": "/home/user/work/photos/cand3/wing-c.jpg",

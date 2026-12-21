@@ -5,8 +5,8 @@
  "slides": [
   {
    "kicker": "01",
-   "title": "Hand luggage first",
-   "body": "Papers, glasses and medicines stay with you, never in the hold."
+   "title": "Start with your hand luggage",
+   "body": "Pack what you need for the first night, in case your suitcase arrives late."
   },
   {
    "kicker": "02",
@@ -21,10 +21,10 @@
   {
    "kicker": "04",
    "title": "Weigh your suitcase",
-   "body": "Check the airline limits the day before, not at the airport."
+   "body": "Weigh it at home the day before, and compare with your airline's limit."
   }
  ],
- "photo_cover": "/home/user/work/photos/suitcase-room.jpg",
+ "photo_cover": "/home/user/work/photos/suitcase-room-clean.jpg",
  "photo_prompt": "/home/user/work/photos/cand4/backpack-snow-crop.jpg",
  "cta_title": "Do not pack *without this list*",
  "cta_line": "50 things to tick. Free PDF.",

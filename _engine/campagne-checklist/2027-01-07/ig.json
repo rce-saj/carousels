@@ -6,7 +6,7 @@
   {
    "kicker": "01",
    "title": "Order your health card",
-   "body": "Insured in the EU? The European Health Insurance Card is free."
+   "body": "The European one is free if you are insured in the EU. No time? Ask for a provisional certificate."
   },
   {
    "kicker": "02",
@@ -21,10 +21,10 @@
   {
    "kicker": "04",
    "title": "Add liability insurance",
-   "body": "Often required to rent a room. Have the proof ready for the day you get your keys."
+   "body": "Some landlords ask for it. Check before you sign."
   }
  ],
- "photo_cover": "/home/user/carousels/_engine/journal-voyage/cracovie-train.jpg",
+ "photo_cover": "/home/user/work/photos/cracovie-train-clean.jpg",
  "photo_prompt": "/home/user/work/photos/cand4/snow-friends.jpg",
  "cta_title": "Tick health off, *then the rest*",
  "cta_line": "50 things to tick. Free PDF.",
