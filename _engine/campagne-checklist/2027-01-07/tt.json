@@ -6,7 +6,7 @@
   {
    "kicker": "01",
    "title": "Order your health card",
-   "body": "Staying in the EU? Order your European Health Insurance Card before you go. Anywhere else, check what your insurance covers."
+   "body": "Insured in the EU? Order your free European Health Insurance Card. It works in the EU and a few other countries. Elsewhere, check your insurance."
   },
   {
    "kicker": "02",
@@ -25,7 +25,7 @@
   }
  ],
  "photo_cover": "/home/user/carousels/_engine/journal-voyage/cracovie-train.jpg",
- "photo_prompt": "/home/user/work/photos/bike-flip.jpg",
+ "photo_prompt": "/home/user/work/photos/cand4/snow-friends.jpg",
  "cta_title": "Tick health off, then the *rest*",
  "cta_body": "Everything to sort before you leave, section by section.",
  "cta_lines": [
