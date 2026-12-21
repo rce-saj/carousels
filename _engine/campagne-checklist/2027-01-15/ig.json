@@ -1,40 +1,42 @@
 {
  "variant": "C",
  "pill": "LAST CHECK",
- "cover_title": "Erasmus this *weekend?* Last check",
+ "cover_title": "Erasmus this weekend? *Last check*",
  "slides": [
   {
    "kicker": "01",
-   "title": "Papers in your hand luggage",
-   "body": "Passport or ID, acceptance letter and insurance certificate in one folder. Scans saved in the cloud."
+   "title": "Papers in one folder",
+   "body": "Passport or ID, acceptance letter and insurance, in your hand luggage."
   },
   {
    "kicker": "02",
-   "title": "Bank and phone ready",
-   "body": "Your bank knows you are leaving. Two cards and a little local cash. Phone unlocked, offline maps downloaded."
+   "title": "Tell your bank",
+   "body": "Say where you are going, so your card is not blocked on day one."
   },
   {
    "kicker": "03",
+   "title": "Get your phone ready",
+   "body": "Unlocked, charged, with offline maps of your city."
+  },
+  {
+   "kicker": "04",
    "title": "Plan the trip to your door",
    "body": "From the airport or station to your room, with the address saved offline."
   },
   {
-   "kicker": "04",
-   "title": "Message home when you land",
-   "body": "A short message is enough. And keep 112 saved: it works across the EU."
+   "kicker": "05",
+   "title": "Message home",
+   "body": "Send a short message when you land."
   }
  ],
  "photo_cover": "/home/user/work/photos/cand3/wing-c.jpg",
  "photo_prompt": "/home/user/work/photos/cand4/paris-station.jpg",
- "cta_title": "Leave *nothing* behind",
- "cta_body": "Everything to sort before you leave, section by section.",
- "cta_lines": [
-  "50 things to tick.",
-  "One free PDF."
- ],
+ "cta_title": "Leave *nothing behind*",
+ "cta_line": "50 things to tick. Free PDF.",
+ "logo_prompt": "scrim",
  "platform": "instagram",
  "out": "2027-01-15_checklist-last-check/ig",
- "prompt": "All four done?",
+ "prompt": "All five done?",
  "prompt_pill": "QUICK CHECK",
  "prompt_label": "The full checklist is next",
  "prompt_arrow": "right",

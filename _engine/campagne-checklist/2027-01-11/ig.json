@@ -1,22 +1,22 @@
 {
  "variant": "C",
  "pill": "PACKING",
- "cover_title": "Erasmus packing? *Hand luggage* first",
+ "cover_title": "Erasmus packing? *4 golden rules*",
  "slides": [
   {
    "kicker": "01",
-   "title": "Documents stay with you",
-   "body": "One folder with all your papers in your hand luggage, never in the hold. Glasses, lenses and medicines too."
+   "title": "Hand luggage first",
+   "body": "Papers, glasses and medicines stay with you, never in the hold."
   },
   {
    "kicker": "02",
    "title": "Pack for two seasons",
-   "body": "The one you arrive in and the one you leave in. Add one smart outfit for presentations and events."
+   "body": "The one you arrive in and the one you leave in."
   },
   {
    "kicker": "03",
    "title": "Bring a piece of home",
-   "body": "Photos, a small object, a family recipe. And a small gift for your flatmates or host family."
+   "body": "Photos, a small object or a family recipe."
   },
   {
    "kicker": "04",
@@ -26,17 +26,12 @@
  ],
  "photo_cover": "/home/user/work/photos/suitcase-room.jpg",
  "photo_prompt": "/home/user/work/photos/cand4/backpack-snow-crop.jpg",
- "cta_title": "Do not pack without *this list*",
- "cta_body": "Everything to sort before you leave, section by section.",
- "cta_lines": [
-  "50 things to tick.",
-  "One free PDF."
- ],
+ "cta_title": "Do not pack *without this list*",
+ "cta_line": "50 things to tick. Free PDF.",
  "cover_style": "photo",
- "cover_logo": "white",
  "platform": "instagram",
  "out": "2027-01-11_checklist-packing/ig",
- "prompt": "Is your hand luggage ready?",
+ "prompt": "Is your suitcase ready?",
  "prompt_pill": "QUICK CHECK",
  "prompt_label": "The full checklist is next",
  "prompt_arrow": "right",

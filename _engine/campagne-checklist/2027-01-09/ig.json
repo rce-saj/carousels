@@ -1,22 +1,22 @@
 {
  "variant": "C",
  "pill": "HOUSING",
- "cover_title": "Erasmus housing?\nAvoid the *scams*",
+ "cover_title": "Erasmus housing?\n*Avoid the scams*",
  "slides": [
   {
    "kicker": "01",
    "title": "See it before you pay",
-   "body": "No deposit until you have seen the place, in person or on a live video call. Scams target students."
+   "body": "No deposit until you have seen the place, in person or on a live video call."
   },
   {
    "kicker": "02",
    "title": "Ask your host university",
-   "body": "The international office often has a list of trusted housing. Ask them first."
+   "body": "The international office often has a list of trusted housing."
   },
   {
    "kicker": "03",
    "title": "Read the contract",
-   "body": "Check the notice period and how the deposit comes back. Ask what is included: bills, internet, furniture."
+   "body": "Check the notice period and how you get your deposit back."
   },
   {
    "kicker": "04",
@@ -26,12 +26,8 @@
  ],
  "photo_cover": "/home/user/work/photos/bedroom.jpg",
  "photo_prompt": "/home/user/work/photos/bedroom-desk-light.jpg",
- "cta_title": "Keys next? See the *full list*",
- "cta_body": "Everything to sort before you leave, section by section.",
- "cta_lines": [
-  "50 things to tick.",
-  "One free PDF."
- ],
+ "cta_title": "Keys next? *See the full list*",
+ "cta_line": "50 things to tick. Free PDF.",
  "logo_cover": "scrim",
  "platform": "instagram",
  "out": "2027-01-09_checklist-housing/ig",

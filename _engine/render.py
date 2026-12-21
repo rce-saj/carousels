@@ -390,6 +390,10 @@ def c_blocks(sl, k, spec):
             text_block(104 * k, 800, 1.05, sl['title'], C_TITLE_MAXW - m), 32 * k,
             text_block(54 * k, 400, 1.36, sl['body'], 780 - m)]
 
+def content_ids(spec):
+    """Slide numbers of the content slides (2, 3, ...). Usually 4 slides, but a spec may hold any number (one idea per slide)."""
+    return range(2, 2 + len(spec['slides']))
+
 def stack_h(blocks): return sum(b['h'] if isinstance(b, dict) else s(b) for b in blocks)
 
 def common_scale(spec, v):
@@ -399,7 +403,7 @@ def common_scale(spec, v):
     k = 1.0
     while k > 0.45:
         ok = True
-        for idx in range(2, 6):
+        for idx in content_ids(spec):
             sl = spec['slides'][idx - 2]
             if v == 'C':
                 bl = c_blocks(sl, k, spec)
@@ -423,7 +427,7 @@ def common_top_ab(spec, v, k):
     down slide to slide whenever line-wrapping differs — most visible on TikTok, where the
     narrower right-margin column wraps some slides' bodies onto an extra line but not others."""
     y1s, totals = [], []
-    for idx in range(2, 6):
+    for idx in content_ids(spec):
         sl = spec['slides'][idx - 2]
         blocks = ab_blocks(v, sl, k, spec)
         wmax = max(block_w(b) for b in blocks if isinstance(b, dict))
@@ -479,8 +483,30 @@ def cta_parts(spec):
     if len(lines) > 2: raise SystemExit('cta_lines: 2 lines at most')
     return spec.get('cta_body', CTA_BODY), list(lines), spec.get('cta_button', CTA_BUTTON)
 
+def cta_simple(img, spec, y0, y1, k0, col, bodyc, logo, hl):
+    """Closing slide with "cta_line": logo, headline, ONE short line, button. Nothing else, and the gaps follow
+    the grouping (headline + line close together, logo and button further away, both at the same distance)."""
+    btn = spec.get('cta_button', CTA_BUTTON); GAP, SMALL = 64, 30
+    maxw = 790   # centred text: stays left of TikTok's icon column (x > 940), so both platforms break lines the same way
+    k = k0
+    while True:
+        title = text_block(96 * k, 800, 1.08, spec['cta_title'], maxw); line = text_block(46 * k, 400, 1.3, spec['cta_line'], maxw)
+        btn_h = s(30) * 2 + s(38 * 1.3)
+        total = s(330 * k) + s(GAP * k) + title['h'] + s(SMALL * k) + line['h'] + s(GAP * k) + btn_h
+        if total <= s(y1 - y0 - 140) or k < 0.55: break
+        k *= 0.94
+    y = place(total, y0, y1, (y0 + y1) / 2)
+    paste_logo(img, logo, 330 * k, cx=W / 2, top=y / S); y += s(330 * k) + s(GAP * k)
+    y += draw_block(img, title, 0, y, col, hl, 'center', W) + s(SMALL * k)
+    y += draw_block(img, line, 0, y, bodyc, 'plain', 'center', W) + s(GAP * k)
+    bw = font(38, 600).getlength(btn) + s(124); button(img, btn, s(W / 2) - bw / 2, y, 38, 30, 62, INK, WHITE)
+    return img
+
 def cta_ab(v, spec):
     img = ab_base(v); col = INK
+    if spec.get('cta_line'):
+        if v == 'B': veil(img, W / 2, H / 2)
+        return cta_simple(img, spec, 0, H - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0), 1.0, INK, BODY if v == 'A' else WHITE, 'gradient' if v == 'A' else 'white', 'gradient' if v == 'A' else 'plain')
     bodyc = BODY if v == 'A' else INK
     m = rm(spec)
     body, lines, btn = cta_parts(spec)
@@ -521,21 +547,23 @@ def cover_photo(spec):
     title sits in a slim white bar at the top. Made for the "journal en voyage" photos, where the journal is in
     the lower half and the usual card of cover_c would hide it. No logo: the journal in the photo carries the name."""
     img = photo_fill(spec['photo_cover'])
-    maxw = W - 128 - 2 * 40 - rm(spec)
-    for size in (58, 54, 50, 46, 42):
-        t = text_block(size, 800, 1.12, spec['cover_title'], maxw, False)
-        if len(t['lines']) == 1: break
-    else:
-        t = text_block(46, 800, 1.12, spec['cover_title'], maxw)
-        if len(t['lines']) > 2: raise SystemExit('cover_title too long for a photo cover (2 lines at most)')
-    bw = block_w(t) + 2 * 40; bh = t['h'] / S + 2 * 26
-    rrect(img, (64, 64, 64 + bw, 64 + bh), 34, WHITE, shadow=True)
-    draw_block(img, t, s(64 + 40), s(64 + 26), INK)
-    if spec.get('cover_logo'):   # 'white' or 'gradient': a small logo under the bar, for photos that do not show the journal
-        paste_logo(img, spec['cover_logo'], 130, left=64 + 12, top=64 + bh + 22, shadow=(spec['cover_logo'] == 'white'))
-    y = s(H - 64 - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0)) - s(18 * 2 + 26 * 1.3)
-    if is_tiktok(spec): button(img, 'Swipe', s(64), y, 26, 18, 34, INK, WHITE, arrow_after=True)
-    else: button(img, 'Swipe', s(W - 64), y, 26, 18, 34, INK, WHITE, arrow_after=True, right_align=True)
+    # The bar runs from margin to margin and the title is sized to fill it, on ONE line, so the bar and the
+    # Swipe button share the same edges (Sullivan 21/12). Swipe is WHITE: a dark one disappears on a dark photo.
+    x1 = W - 64 - rm(spec); maxw = x1 - 64 - 2 * 38
+    size = 66.0
+    while size >= 40:
+        t = text_block(size, 800, 1.12, spec['cover_title'], 4000, False)
+        if block_w(t) <= maxw: break
+        size -= 0.5
+    else: raise SystemExit('cover_title too long for a photo cover (one line only): shorten it')
+    bh = t['h'] / S + 2 * 26
+    rrect(img, (64, 64, x1, 64 + bh), 34, WHITE, shadow=True)
+    draw_block(img, t, s(64), s(64 + 26), INK, 'gradient', 'center', x1 - 64)
+    f = font(30, 600); arrow_w = s(30 * 0.85); w = f.getlength('Swipe') + s(30 * 0.35) + arrow_w + s(38) * 2; h = s(20) * 2 + s(30 * 1.3)
+    y = s(H - 64 - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0)) - h
+    x = s(64) if is_tiktok(spec) else s(x1) - w
+    rrect(img, (x / S, y / S, (x + w) / S, (y + h) / S), h / 2 / S, WHITE, shadow=True)
+    button(img, 'Swipe', x, y, 30, 20, 38, WHITE, INK, arrow_after=True)
     return img
 
 def cover_c(spec):
@@ -587,7 +615,7 @@ def c_pad_bottom(spec): return 88 if is_tiktok(spec) else 64 + 14 + 44   # IG: r
 def common_top_c(spec, k):
     """Shared kicker y across all content slides — see common_top_ab for why per-slide
     centering causes titles to drift between slides."""
-    total = max(stack_h(c_blocks(spec['slides'][idx - 2], k, spec)) for idx in range(2, 6)) / S
+    total = max(stack_h(c_blocks(spec['slides'][idx - 2], k, spec)) for idx in content_ids(spec)) / S
     # Same card (size AND position) on Instagram and TikTok: laid out as on Instagram, then only
     # nudged up on TikTok if it would dip into the caption zone.
     card_h = C_PAD_TOP + total + C_PAD_TOP
@@ -606,7 +634,9 @@ def content_c(spec, idx, k, box, dots_on=True):
     return img
 
 def cta_c(spec):
-    img = c_card_base(7, spec)
+    img = c_card_base(len(spec['slides']) + 3, spec)
+    if spec.get('cta_line'):
+        return cta_simple(img, spec, 64, H - 64 - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0), 1.0, INK, BODY, 'gradient', 'gradient')
     m = rm(spec)
     body, lines, btn = cta_parts(spec)
     def mk(k):
@@ -643,10 +673,10 @@ def main(path):
         # reuses the Instagram layout and only drops the dots.
         ig = dict(spec, platform='instagram'); kc = common_scale(ig, 'C')
         box = common_top_c(ig, kc)
-        slides = [cover_c(spec)] + [content_c(ig, i, kc, box, dots_on=not is_tiktok(spec)) for i in range(2, 6)] + [prompt_slide(spec), cta_c(spec)]
+        slides = [cover_c(spec)] + [content_c(ig, i, kc, box, dots_on=not is_tiktok(spec)) for i in content_ids(spec)] + [prompt_slide(spec), cta_c(spec)]
     else:
         top = common_top_ab(spec, v, k)
-        slides = [cover_ab(v, spec)] + [content_ab(v, spec, i, k, top) for i in range(2, 6)] + [prompt_slide(spec), cta_ab(v, spec)]
+        slides = [cover_ab(v, spec)] + [content_ab(v, spec, i, k, top) for i in content_ids(spec)] + [prompt_slide(spec), cta_ab(v, spec)]
     ext = 'jpg' if is_tiktok(spec) else 'png'
     for i, im in enumerate(slides, 1): finish(im, os.path.join(out, f'{i:02d}.{ext}'))
     print('ok', out)

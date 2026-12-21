@@ -1,37 +1,34 @@
 {
  "variant": "C",
  "pill": "PHONE AND SIM",
- "cover_title": "Erasmus phone plan? Read *this* first",
+ "cover_title": "Erasmus phone plan? *Read this first*",
  "slides": [
   {
    "kicker": "01",
    "title": "Check your roaming",
-   "body": "EU roaming works like home for short trips. Long stays can hit fair use limits, so read your plan."
+   "body": "Free EU roaming is made for short trips. For a long stay, read your plan."
   },
   {
    "kicker": "02",
-   "title": "Local SIM or eSIM?",
-   "body": "Compare them if you stay more than a few weeks. Unlock your phone first so it accepts a foreign SIM."
+   "title": "Unlock your phone",
+   "body": "So it accepts a local SIM or an eSIM."
   },
   {
    "kicker": "03",
    "title": "Keep your home number",
-   "body": "Bank and login codes still land there. Losing access can lock you out of your accounts."
+   "body": "Your bank and login codes still land there."
   },
   {
    "kicker": "04",
    "title": "Download before you fly",
-   "body": "Offline maps of your city, a translation app with the language pack, and local transport apps."
+   "body": "Offline maps, a translation app and the local transport app."
   }
  ],
  "photo_cover": "/home/user/work/photos/cand/malta-dome.jpg",
  "photo_prompt": "/home/user/work/photos/cand4/vienna-tracks.jpg",
- "cta_title": "Phone sorted. *What is left?*",
- "cta_body": "Everything to sort before you leave, section by section.",
- "cta_lines": [
-  "50 things to tick.",
-  "One free PDF."
- ],
+ "cta_title": "Phone sorted. *Now the rest*",
+ "cta_line": "50 things to tick. Free PDF.",
+ "logo_prompt": "scrim",
  "platform": "tiktok",
  "out": "2027-01-05_checklist-phone/tt",
  "prompt": "Local SIM or eSIM?",

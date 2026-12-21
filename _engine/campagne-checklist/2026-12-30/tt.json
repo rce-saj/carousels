@@ -1,37 +1,48 @@
 {
  "variant": "C",
  "pill": "DOCUMENTS",
- "cover_title": "Erasmus papers? The *7* to have",
+ "cover_title": "Erasmus papers? *The 7 to have*",
  "slides": [
   {
    "kicker": "01",
    "title": "Passport or ID card",
-   "body": "Valid for your whole stay. Some countries want several months left after your return date."
+   "body": "Valid for your whole stay. Some countries ask for a few extra months."
   },
   {
-   "kicker": "02-03",
-   "title": "Visa and acceptance letter",
-   "body": "Need a visa or residence permit? Book the appointment early, slots go fast. You will need your acceptance letter for it."
+   "kicker": "02",
+   "title": "Visa or permit",
+   "body": "If you need a visa or a residence permit, book early. Slots go fast."
+  },
+  {
+   "kicker": "03",
+   "title": "Acceptance letter",
+   "body": "The official proof of your place. You will need it for a visa."
   },
   {
    "kicker": "04",
    "title": "Learning agreement",
-   "body": "Signed by every party before you leave. Same for an internship agreement."
+   "body": "Signed by you and both universities before you leave."
   },
   {
-   "kicker": "05-07",
-   "title": "Scans, photos, licence",
-   "body": "Scan everything into a cloud folder shared with someone at home. Pack 4 passport photos and your driving licence too."
+   "kicker": "05",
+   "title": "Scans in the cloud",
+   "body": "A copy of every paper, in a folder shared with someone at home."
+  },
+  {
+   "kicker": "06",
+   "title": "Passport photos",
+   "body": "Pack four. Student cards and transport passes often ask for one."
+  },
+  {
+   "kicker": "07",
+   "title": "Driving licence",
+   "body": "Outside the EU, check if you need an international permit."
   }
  ],
  "photo_cover": "/home/user/carousels/_engine/journal-voyage/lisbonne-tram.jpg",
  "photo_prompt": "/home/user/work/photos/cand/uw-library.jpg",
- "cta_title": "Get the *whole* checklist",
- "cta_body": "Everything to sort before you leave, section by section.",
- "cta_lines": [
-  "50 things to tick.",
-  "One free PDF."
- ],
+ "cta_title": "Get *the whole checklist*",
+ "cta_line": "50 things to tick. Free PDF.",
  "cover_style": "photo",
  "logo_prompt": "scrim",
  "platform": "tiktok",

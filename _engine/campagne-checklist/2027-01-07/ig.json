@@ -1,38 +1,35 @@
 {
  "variant": "C",
  "pill": "HEALTH",
- "cover_title": "Erasmus health cover? Sort it *now*",
+ "cover_title": "Erasmus health cover? *Sort it now*",
  "slides": [
   {
    "kicker": "01",
    "title": "Order your health card",
-   "body": "Insured in the EU? Order your free European Health Insurance Card. It works in the EU and a few other countries. Elsewhere, check your insurance."
+   "body": "Insured in the EU? The European Health Insurance Card is free."
   },
   {
    "kicker": "02",
    "title": "Check the cover you need",
-   "body": "Your university or visa may require specific cover. Keep the certificate with you."
+   "body": "Your university or your visa may ask for a specific insurance."
   },
   {
    "kicker": "03",
    "title": "Get your prescriptions",
-   "body": "With the generic names of your medicines, and enough for the first weeks. Check the vaccines recommended for your destination."
+   "body": "With the generic names of your medicines, and enough for the first weeks."
   },
   {
    "kicker": "04",
    "title": "Add liability insurance",
-   "body": "Liability and home insurance are often required to rent a room. Have the proof ready for the day you get your keys."
+   "body": "Often required to rent a room. Have the proof ready for the day you get your keys."
   }
  ],
  "photo_cover": "/home/user/carousels/_engine/journal-voyage/cracovie-train.jpg",
  "photo_prompt": "/home/user/work/photos/cand4/snow-friends.jpg",
- "cta_title": "Tick health off, then the *rest*",
- "cta_body": "Everything to sort before you leave, section by section.",
- "cta_lines": [
-  "50 things to tick.",
-  "One free PDF."
- ],
+ "cta_title": "Tick health off, *then the rest*",
+ "cta_line": "50 things to tick. Free PDF.",
  "cover_style": "photo",
+ "logo_prompt": "scrim",
  "platform": "instagram",
  "out": "2027-01-07_checklist-health/ig",
  "prompt": "Have you ordered your health card?",

@@ -1,12 +1,12 @@
 {
  "variant": "C",
  "pill": "GOING ABROAD",
- "cover_title": "Arriving in a *new* city in January?",
+ "cover_title": "Erasmus in a new city?\n*2 dos, 2 don'ts*",
  "slides": [
   {
    "kicker": "DO",
-   "title": "Join the welcome events",
-   "body": "Spring arrivals get their own welcome days. Go to the first one, even if you feel tired."
+   "title": "Join welcome events",
+   "body": "Spring arrivals get their own welcome days. Go to the first one."
   },
   {
    "kicker": "DON'T",
@@ -21,17 +21,13 @@
   {
    "kicker": "DON'T",
    "title": "Think you are late",
-   "body": "Others came in autumn, your story starts now. Write down your first week so you remember how it felt."
+   "body": "Others came in autumn, your story starts now."
   }
  ],
  "photo_cover": "/home/user/work/photos/cand4/munich-snow.jpg",
  "photo_prompt": "/home/user/work/photos/cand4/munich-park-snow.jpg",
- "cta_title": "Your first week has a *checklist*",
- "cta_body": "From your papers to your first week, section by section.",
- "cta_lines": [
-  "50 things to tick.",
-  "One free PDF."
- ],
+ "cta_title": "Your first week *has a checklist*",
+ "cta_line": "50 things to tick. Free PDF.",
  "platform": "instagram",
  "out": "2027-01-03_new-city-in-january/ig",
  "prompt": "Ready for your first week?",
