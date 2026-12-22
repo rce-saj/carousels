@@ -1,0 +1,37 @@
+{
+ "variant": "B",
+ "pill": "INSIDE THE JOURNAL",
+ "cover_title": "New year, new page for your exchange",
+ "slides": [
+  {
+   "kicker": "01",
+   "title": "Start with one moment",
+   "body": "Pick one scene from last semester. Where were you, and who was there?"
+  },
+  {
+   "kicker": "02",
+   "title": "Name what changed",
+   "body": "Write one thing you do differently now, and the day you first noticed it."
+  },
+  {
+   "kicker": "03",
+   "title": "Keep the hard parts",
+   "body": "The tough weeks often teach the most. A few honest lines are enough."
+  },
+  {
+   "kicker": "04",
+   "title": "Write to your next self",
+   "body": "One line for the person you will be in June. Read it again on your last day."
+  }
+ ],
+ "prompt": "What is your word for 2027?",
+ "prompt_pill": "YOUR FIRST LINE",
+ "prompt_label": "Write it on page one",
+ "prompt_arrow": "right",
+ "photo_prompt": "/home/user/work/photos/desk-crop.jpg",
+ "cta_title": "Leaving in January? *Get the checklist*",
+ "cta_line": "50 things to tick. Free PDF.",
+ "cta_button": "Comment CHECKLIST",
+ "platform": "instagram",
+ "out": "2026-12-31_new-year-reflection"
+}
