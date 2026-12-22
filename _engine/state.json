@@ -90,7 +90,7 @@
    "campaign": "checklist",
    "instagram_at": "2026-12-30T11:00:00+01:00",
    "tiktok_at": "2026-12-31T18:00:00+01:00",
-   "note": "planned (Sullivan ok 2026-12-21), scheduled in Buffer by batches; not in Buffer yet"
+   "note": "TikTok in Buffer 6b28533f1ade8fa540c94df3; Instagram approved by Sullivan 2026-12-22, goes in Buffer on 2026-12-23 after 11h"
   },
   {
    "date": "2026-12-31",
@@ -101,7 +101,8 @@
    "category": "Vécu sur place",
    "test": "t-question-cover",
    "instagram_at": null,
-   "tiktok_at": "2026-12-31T18:00:00+01:00"
+   "tiktok_at": null,
+   "note": "never posted: replaced on TikTok 2026-12-31 by checklist-documents (Sullivan ok 2026-12-22)"
   },
   {
    "date": "2027-01-01",
