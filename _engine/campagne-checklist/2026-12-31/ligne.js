@@ -8,10 +8,9 @@ function rd(p){let d=`M${p[0][0]} ${p[0][1]}`;for(let i=1;i<p.length-1;i++){cons
  const e=p[p.length-1];return d+`L${e[0]} ${e[1]}`}
 const S=(k)=>1080*k;
 // 1. la ligne ecrit 2027
-const w=180,g=54,h=400,y=392,X=i=>99+i*(w+g);
+const w=180,g=54,h=420,y=418,X=i=>99+i*(w+g);
 const two=x=>[[x,y+120],[x,y,89.5],[x+w,y,89.5],[x+w,y+185,80],[x,y+h,34],[x+w,y+h]];
 const d=[], c=[];
-c.push(rd([[-40,y+h+108],[X(0),y+h+108,60],[X(0),y+118]]));
 d.push(rd(two(X(0))));
 c.push(rd([[X(0)+w,y+h],[X(1)+90,y+h]]));
 d.push(rd([[X(1)+89,y+h],[X(1)+w,y+h,89.5],[X(1)+w,y,89.5],[X(1),y,89.5],[X(1),y+h,89.5],[X(1)+91,y+h]]));
@@ -19,7 +18,7 @@ c.push(rd([[X(1)+90,y+h],[X(2),y+h,60],[X(2),y+118]]));
 d.push(rd(two(X(2))));
 c.push(rd([[X(2)+w,y+h],[X(3)-16,y+h,34],[X(3)-16,y,34],[X(3)+30,y]]));
 const E1=900;
-d.push(rd([[X(3)+14,y],[X(3)+w,y,40],[X(3)+40,y+h+0,40],[X(3)+40,E1,60],[1080,E1]]));
+d.push(rd([[X(3)+14,y],[X(3)+w,y,40],[X(3)+44,y+h]]));
 // 2 a 7. la ligne principale
 const B=1000;
 const m=[[1080,E1],[S(1)+150,E1,90],[S(1)+330,690,90],[S(1)+470,690,90],[S(1)+760,1080,120],[S(2)+200,1080,140],[S(2)+330,B,140],
@@ -71,9 +70,9 @@ const fr=[
  <svg class="l" width="${W}" height="${H}"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="1080" y1="0" x2="${S(7)}" y2="0"><stop offset="0" stop-color="#A46DFB"/><stop offset=".5" stop-color="#7C95EE"/><stop offset="1" stop-color="#3FC9DA"/></linearGradient></defs>
  <g stroke="#fff" stroke-width="34"><g opacity=".26">${c.map(x=>`<path d="${x}"/>`).join('')}</g>${d.map(x=>`<path d="${x}"/>`).join('')}<path d="M${S(7)} ${B}H${S(7)+300}" stroke-linecap="butt"/></g>
  <g>${friends}</g><path d="${main}" stroke="url(#g)" stroke-width="34" stroke-linecap="butt"/>
- ${lab}${st(S(1)+880,1080)}${st(S(3)+495,1225)}${st(S(4)+540,B-2*lr)}${st(S(5)+540,580)}${st(S(6)+850,B)}
+ ${lab}${st(1080,E1,25)}${st(S(1)+880,1080)}${st(S(3)+495,1225)}${st(S(4)+540,B-2*lr)}${st(S(5)+540,580)}${st(S(6)+850,B)}
  <text x="${S(1)+880}" y="1160" class="n" text-anchor="middle">You are here</text><text x="${S(6)+850}" y="${B-52}" class="n" text-anchor="middle">You</text></svg>
- <div class="c" style="top:196px">Your Erasmus</div><div class="c" style="top:962px">in one line</div><div class="sw">Swipe →</div>${txt}
+ <div class="c" style="top:222px">Your Erasmus</div><div class="c" style="top:904px">in one line</div><div class="sw">Swipe →</div>${txt}
  <div class="e" style="top:120px"><img src="${logo}" style="height:300px;filter:brightness(0) invert(1)"></div>
  <div class="e" style="top:478px;font-weight:800;font-size:96px;line-height:104px;letter-spacing:-.03em">Your line starts<br>with a checklist</div><div class="e" style="top:738px;font-weight:600;font-size:44px;color:#fff">50 things to tick before you go. Free PDF.</div>
  <div class="e" style="top:${B-62}px"><span style="display:inline-block;background:#141414;color:#fff;font-weight:600;font-size:46px;line-height:124px;border-radius:62px;padding:0 66px">Comment CHECKLIST</span></div>`;
