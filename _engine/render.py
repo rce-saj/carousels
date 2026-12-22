@@ -45,6 +45,7 @@ _fonts = {}
 ARC_R = range(110, 320, 30)
 ARC_OUTER = max(ARC_R) + 9 / 2
 ARC_GAP = 40               # minimum clear space between any text and the outermost arc
+ARC_CARD_GAP = 56          # clear space between the outermost arc and a floating white card (Sullivan 22/12: the drawing must not touch the card)
 
 def font(size, weight=800):
     k = (size, weight)
@@ -100,6 +101,26 @@ def deep_bg():
 def arc_centres(mirror=False):
     tx, bx = (1110, -30) if mirror else (-30, 1110)
     return (tx, -30), (bx, 1380)
+
+# Variant C: the arcs FOLLOW from one slide to the next (Sullivan 22/12). Each motif is centred exactly on the
+# seam between two slides, so its two halves join when swiping, alternately at the top and at the bottom.
+# One size for the whole carousel, small enough to leave ARC_CARD_GAP around the white content cards.
+def seam_scale(box):
+    d = min(math.hypot(box[0], box[1] + 30), math.hypot(box[0], 1380 - box[3]))
+    return min(1.0, (d - ARC_CARD_GAP) / ARC_OUTER)
+
+def seam_arcs(img, idx, n, k):
+    """n = number of content slides. Content slides are 2..n+1, then the photo question (n+2) and the closing slide (n+3).
+    The seam before the photo is at the bottom (its logo is top-left), the next one at the top. The cover stays clean,
+    so nothing starts on the left of slide 2."""
+    top = lambda seam: (n + 2 - seam) % 2 == 0
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for cx, seam in ((0, idx - 1), (W, idx)):
+        if seam < 2: continue
+        cy = -30 if top(seam) else H + 30
+        for r in ARC_R:
+            r *= k; d.ellipse([s(cx - r), s(cy - r), s(cx + r), s(cy + r)], outline=WHITE + (int(255 * 0.28),), width=s(9 * k))
+    img.alpha_composite(lay)
 
 def arcs(img, c1, c2, op, mirror=False):
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
@@ -455,6 +476,7 @@ def prompt_slide(spec):
     # Same card-covers-the-bottom concern as cover_c, though the card here is usually smaller
     # (roughly the bottom third) -- still worth checking photo_prompt's subject isn't buried.
     img = photo_fill(spec['photo_prompt'])
+    if spec.get('_arc_k'): seam_arcs(img, len(spec['slides']) + 2, len(spec['slides']), spec['_arc_k'])
     photo_logo(img, spec.get('logo_prompt', 'white'))   # top-right = TikTok's 'n/7' counter
     inner_w = W - 128 - 112 - rm(spec)
     q = text_block(56, 800, 1.15, spec['prompt'], inner_w)
@@ -618,7 +640,7 @@ def cover_c(spec):
     return img
 
 def c_card_base(idx, spec, box=None):
-    img = brand_bg().convert('RGBA'); arcs(img, WHITE, WHITE, 0.28, mirror=(idx % 2 == 0))
+    img = brand_bg().convert('RGBA'); seam_arcs(img, idx, len(spec['slides']), spec['_arc_k'])
     card_bottom = H - 64 - (TIKTOK_BOTTOM_MARGIN if is_tiktok(spec) else 0)
     rrect(img, box or (64, 64, W - 64, card_bottom), 40, WHITE, shadow=True)
     return img
@@ -690,6 +712,7 @@ def main(path):
         # reuses the Instagram layout and only drops the dots.
         ig = dict(spec, platform='instagram'); kc = common_scale(ig, 'C')
         box = common_top_c(ig, kc)
+        spec['_arc_k'] = ig['_arc_k'] = seam_scale(box)
         slides = [cover_c(spec)] + [content_c(ig, i, kc, box, dots_on=not is_tiktok(spec)) for i in content_ids(spec)] + [prompt_slide(spec), cta_c(spec)]
     else:
         top = common_top_ab(spec, v, k)
