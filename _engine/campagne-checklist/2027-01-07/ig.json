@@ -36,5 +36,6 @@
  "prompt_pill": "QUICK CHECK",
  "prompt_label": "The full checklist is next",
  "prompt_arrow": "right",
- "cta_button": "Comment CHECKLIST"
+ "cta_button": "Comment CHECKLIST",
+ "cta_big": true
 }

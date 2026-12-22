@@ -483,9 +483,26 @@ def cta_parts(spec):
     if len(lines) > 2: raise SystemExit('cta_lines: 2 lines at most')
     return spec.get('cta_body', CTA_BODY), list(lines), spec.get('cta_button', CTA_BUTTON)
 
+def cta_big(img, spec, y0, y1, col, bodyc, logo, hl):
+    """Option "cta_big": true (Instagram, "Comment WORD"). Same content as cta_simple, but the word to comment is the biggest element."""
+    word = spec['cta_button'].split(' ', 1)[1]; maxw = 790; BW, PADH, PADT, PADB = 800, 56, 40, 44; size = 200
+    while font(size, 800).getlength(word) > s(BW - 2 * PADH): size -= 1
+    small = text_block(50, 600, 1.2, 'Comment', maxw); big = text_block(size, 800, 1.08, word, 2000)
+    bh = s(PADT) + small['h'] + big['h'] + s(PADB)
+    title = text_block(74, 800, 1.1, spec['cta_title'], maxw); line = text_block(44, 400, 1.3, spec['cta_line'], maxw)
+    LOGO, G, SM = 230, 60, 24
+    y = place(s(LOGO) + s(G) + title['h'] + s(SM) + line['h'] + s(G) + bh, y0, y1, (y0 + y1) / 2)
+    paste_logo(img, logo, LOGO, cx=W / 2, top=y / S); y += s(LOGO) + s(G)
+    y += draw_block(img, title, 0, y, col, hl, 'center', W) + s(SM)
+    y += draw_block(img, line, 0, y, bodyc, 'plain', 'center', W) + s(G)
+    x = s((W - BW) / 2); ImageDraw.Draw(img).rounded_rectangle([x, y, x + s(BW), y + bh], s(56), fill=INK); y += s(PADT)
+    y += draw_block(img, small, 0, y, WHITE, 'plain', 'center', W); draw_block(img, big, 0, y, WHITE, 'plain', 'center', W)
+    return img
+
 def cta_simple(img, spec, y0, y1, k0, col, bodyc, logo, hl):
     """Closing slide with "cta_line": logo, headline, ONE short line, button. Nothing else, and the gaps follow
     the grouping (headline + line close together, logo and button further away, both at the same distance)."""
+    if spec.get('cta_big') and not is_tiktok(spec) and spec.get('cta_button', '').startswith('Comment '): return cta_big(img, spec, y0, y1, col, bodyc, logo, hl)
     btn = spec.get('cta_button', CTA_BUTTON); GAP, SMALL = 64, 30
     maxw = 790   # centred text: stays left of TikTok's icon column (x > 940), so both platforms break lines the same way
     k = k0

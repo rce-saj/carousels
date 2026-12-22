@@ -34,5 +34,6 @@
  "prompt_pill": "QUICK CHECK",
  "prompt_label": "The full checklist is next",
  "prompt_arrow": "right",
- "cta_line": "50 things to tick. Free PDF."
+ "cta_line": "50 things to tick. Free PDF.",
+ "cta_big": true
 }
