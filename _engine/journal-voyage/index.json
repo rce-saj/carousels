@@ -1,13 +1,68 @@
 {
   "regle": "Photos IA (Gemini) du vrai journal, validees par Sullivan le 21/12/2026. Au plus 1 par semaine, en couverture d'un carrousel C. Dans les cases photo de chaque grille, jamais deux photos journal de suite (alterner avec Reel ou autre photo). Jamais presentee comme la photo d'un vrai client ou etudiant. Apres usage : remplir used_on.",
   "photos": [
-    {"file": "amsterdam-velo.jpg", "ville": "Amsterdam", "prise": "sans main", "added": "2026-12-21", "used_on": "2027-01-13"},
-    {"file": "lisbonne-tram.jpg", "ville": "Lisbonne", "prise": "tenu", "added": "2026-12-21", "used_on": "2026-12-30"},
-    {"file": "barcelone-cafe.jpg", "ville": "Barcelone", "prise": "pose", "added": "2026-12-21", "used_on": null},
-    {"file": "seoul-tour.jpg", "ville": "Seoul", "prise": "tenu", "added": "2026-12-21", "used_on": null},
-    {"file": "grenade-fenetre.jpg", "ville": "Grenade", "prise": "pose", "added": "2026-12-21", "used_on": null},
-    {"file": "seville-banc.jpg", "ville": "Seville", "prise": "pose avec main", "added": "2026-12-21", "used_on": null},
-    {"file": "cracovie-train.jpg", "ville": "Cracovie", "prise": "pose avec main", "added": "2026-12-21", "used_on": "2027-01-07"},
-    {"file": "rome-marches.jpg", "ville": "Rome", "prise": "pose", "added": "2026-12-21", "used_on": null}
+    {
+      "file": "amsterdam-velo.jpg",
+      "ville": "Amsterdam",
+      "prise": "sans main",
+      "added": "2026-12-21",
+      "used_on": "2027-01-13"
+    },
+    {
+      "file": "lisbonne-tram.jpg",
+      "ville": "Lisbonne",
+      "prise": "tenu",
+      "added": "2026-12-21",
+      "used_on": "2026-12-30"
+    },
+    {
+      "file": "barcelone-cafe.jpg",
+      "ville": "Barcelone",
+      "prise": "pose",
+      "added": "2026-12-21",
+      "used_on": null
+    },
+    {
+      "file": "seoul-tour.jpg",
+      "ville": "Seoul",
+      "prise": "tenu",
+      "added": "2026-12-21",
+      "used_on": null
+    },
+    {
+      "file": "grenade-fenetre.jpg",
+      "ville": "Grenade",
+      "prise": "pose",
+      "added": "2026-12-21",
+      "used_on": null
+    },
+    {
+      "file": "seville-banc.jpg",
+      "ville": "Seville",
+      "prise": "pose avec main",
+      "added": "2026-12-21",
+      "used_on": null
+    },
+    {
+      "file": "cracovie-train.jpg",
+      "ville": "Cracovie",
+      "prise": "pose avec main",
+      "added": "2026-12-21",
+      "used_on": "2027-01-07"
+    },
+    {
+      "file": "rome-marches.jpg",
+      "ville": "Rome",
+      "prise": "pose",
+      "added": "2026-12-21",
+      "used_on": null
+    },
+    {
+      "file": "prague-tote.jpg",
+      "ville": "Prague",
+      "prise": "sorti du sac",
+      "added": "2026-12-22",
+      "used_on": null
+    }
   ]
 }
