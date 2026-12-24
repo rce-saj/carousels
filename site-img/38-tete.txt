@@ -1,0 +1,224 @@
+// Devis écoles en 3 étapes : [saj_school_quote] (quantité, école, contact, puis PDF et demande envoyée à Sullivan).
+// Écrit par Claude, 24/12/2026. Remplace le formulaire d'une page et la page /schools/, qui renvoie ici.
+add_action( 'template_redirect', function () {
+  if ( ! is_page( 'schools' ) ) return;
+  $n = isset( $_GET['copies'] ) ? absint( $_GET['copies'] ) : 0;
+  $args = array_map( 'sanitize_text_field', array_filter( wp_unslash( $_GET ), function ( $v, $k ) { return is_string( $v ) && 0 === strpos( $k, 'utm_' ); }, ARRAY_FILTER_USE_BOTH ) );
+  if ( $n ) $args['copies'] = $n;
+  wp_safe_redirect( add_query_arg( array_map( 'rawurlencode', array_map( 'strval', $args ) ), home_url( '/school-quote/' ) ), 302 );
+  exit;
+}, 1 );
+add_shortcode( 'saj_school_quote', function () {
+  ob_start(); ?>
+<div class="dq" id="dq" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
+<a class="fil" href="/partners/">Partners</a>
+<div class="top"><ol class="pg" id="dq-pg"></ol><div class="lg" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button></div></div>
+<div class="corps"><form class="rail" novalidate>
+<section class="pas" data-n="0"><h1 data-t="h0"></h1><p data-t="p0"></p>
+<div class="nb"><button type="button" data-d="-10" aria-label="10 fewer">−</button><input id="dq-nb" type="number" inputmode="numeric" min="50" max="5000" step="10" value="120"><button type="button" data-d="10" aria-label="10 more">+</button></div>
+<input type="range" id="dq-rg" min="50" max="500" step="10" value="120">
+<div class="prix" aria-live="polite"><p><b id="dq-pu"></b><span data-t="par"></span></p><p id="dq-ttb"><b id="dq-tt"></b><span data-t="tot"></span></p></div>
+<p class="n" id="dq-note"></p><button type="button" class="palier" id="dq-pal" hidden></button>
+<div class="act"><button type="button" class="b" data-go data-t="go0"></button></div></section>
+<section class="pas" data-n="1"><h2 data-t="h2"></h2><p data-t="p2"></p>
+<label><b data-t="ecole"></b><input type="text" id="dq-ec" maxlength="120" autocomplete="organization"></label>
+<label><b><span style="font-weight:700;color:inherit" data-t="adr"></span> <span data-t="fac"></span></b><input type="text" id="dq-ad" maxlength="200" autocomplete="street-address"></label>
+<p class="n err" id="dq-e2" role="status"></p>
+<div class="act"><button type="button" class="b" data-go data-t="go2"></button><button type="button" class="lien" data-ret data-t="ret"></button></div></section>
+<section class="pas" data-n="2"><h2 data-t="h3"></h2><p data-t="p3"></p>
+<label><b data-t="nom"></b><input type="text" id="dq-no" maxlength="80" autocomplete="name"></label>
+<label><b data-t="mel"></b><input type="email" id="dq-me" maxlength="120" autocomplete="email"></label>
+<label class="ok"><input type="checkbox" id="dq-ok"><span data-t="ok"></span></label>
+<p class="n err" id="dq-e3" role="status"></p>
+<div class="act"><button type="submit" class="b" data-t="go3"></button><button type="button" class="lien" data-ret data-t="ret"></button></div></section>
+<section class="pas" data-n="3"><h2 data-t="h4"></h2><ol class="suite" id="dq-su"></ol>
+<div class="act"><button type="button" class="b" id="dq-dl" data-t="dl"></button><button type="button" class="b l" id="dq-cp" data-t="cp"></button></div><p class="n" id="dq-fin"></p></section>
+</form>
+<div class="vue"><canvas id="pile" role="img" aria-label="A pile of journals that grows with the number of copies"></canvas>
+<div class="vp"><div class="fe" id="dq-fe" aria-hidden="true"></div></div></div></div>
+<section class="apres"><div><h2 data-t="ah"></h2><p data-t="ap"></p></div><div class="pages"><img src="/wp-content/uploads/2026/12/saj-n-cover.webp" loading="lazy" width="640" height="960" alt="Cover of the Study Abroad Journal"><img src="/wp-content/uploads/2026/12/saj-quote-packing.webp" loading="lazy" width="919" height="1388" alt="Packing list page"><img src="/wp-content/uploads/2026/12/saj-quote-reflection.webp" loading="lazy" width="919" height="1388" alt="Guided reflection page"></div></section>
+</div>
+<style>
+html body .dq.dq{--ink:#15121F;--t:#4A4560;--m:#5B5670;--l:#DDD6EC;--v:#7B4FE6;color:var(--ink);font:500 17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;max-width:1240px;margin:0 auto;padding:26px 24px 60px}
+html body .dq.dq *{box-sizing:border-box}
+html body .dq.dq [hidden]{display:none!important}
+html body .dq.dq h1,html body .dq.dq h2,html body .dq.dq p,html body .dq.dq figure,html body .dq.dq ol{margin:0;padding:0}
+html body .dq.dq .top{display:flex;align-items:center;gap:24px;margin-bottom:26px}
+html body .dq.dq .pg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none}
+html body .dq.dq .pg button{all:unset;display:block;width:100%;padding:6px 0 0;cursor:pointer;font-size:15px;font-weight:600;color:var(--m)}
+html body .dq.dq .pg button:disabled{cursor:default}
+html body .dq.dq .pg i{display:block;height:5px;border-radius:5px;background:#E9E4F4;overflow:hidden;margin-bottom:8px}
+html body .dq.dq .pg i::after{content:"";display:block;height:100%;border-radius:5px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+html body .dq.dq .pg .fait i::after,html body .dq.dq .pg .ici i::after{transform:none}
+html body .dq.dq .pg .ici button,html body .dq.dq .pg .fait button{color:var(--ink)}
+html body .dq.dq .pg button:focus-visible{outline:3px solid var(--v);outline-offset:4px;border-radius:6px}
+html body .dq.dq .lg{display:inline-flex;background:#F4F1FA;border-radius:99px;padding:3px}
+html body .dq.dq .lg button{all:unset;min-width:44px;height:38px;text-align:center;font-size:14px;font-weight:700;color:var(--m);border-radius:99px;cursor:pointer}
+html body .dq.dq .lg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgb(40 30 70/.14)}
+html body .dq.dq .corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:stretch}
+html body .dq.dq .rail{overflow:clip;overflow-clip-margin:6px;display:grid}
+html body .dq.dq .pas{grid-area:1/1;display:grid;gap:22px;align-content:center;padding:24px 4px;min-height:560px;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s .55s;opacity:0;visibility:hidden;transform:translateX(60px)}
+html body .dq.dq .pas.avant{transform:translateX(-60px)}
+html body .dq.dq .pas.ici{opacity:1;visibility:visible;transform:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s .08s,visibility 0s}
+html body .dq.dq h1,html body .dq.dq h2{font-weight:800;letter-spacing:-.035em;line-height:1.05;text-wrap:balance;font-size:clamp(34px,4vw,54px);color:var(--ink)}
+html body .dq.dq .pas>p{color:var(--t);max-width:460px;text-wrap:pretty}
+html body .dq.dq label{display:grid;gap:8px;font-size:15px;font-weight:700;max-width:440px}
+html body .dq.dq label span{font-weight:500;color:var(--m)}
+html body .dq.dq input[type=text],html body .dq.dq input[type=email],html body .dq.dq input[type=number]{width:100%;height:56px;padding:0 16px;border:1.5px solid #CFC8DF;border-radius:14px;background:#fff;color:var(--ink);font:600 18px "Plus Jakarta Sans",system-ui,sans-serif}
+html body .dq.dq input:focus{outline:0;border-color:var(--v);box-shadow:0 0 0 3px rgb(123 79 230/.16)}
+html body .dq.dq input[aria-invalid=true]{border-color:#C93F4C}
+html body .dq.dq .nb{display:flex;gap:10px;max-width:330px}
+html body .dq.dq .nb input{text-align:center;font-size:26px;font-weight:800;-moz-appearance:textfield;height:62px}
+html body .dq.dq .nb input::-webkit-inner-spin-button{-webkit-appearance:none}
+html body .dq.dq .nb button{all:unset;flex:none;width:62px;height:62px;box-sizing:border-box;border:1.5px solid #CFC8DF;border-radius:14px;text-align:center;font-size:24px;font-weight:700;line-height:58px;cursor:pointer;user-select:none}
+html body .dq.dq .nb button:hover{background:#F6F3FC}
+html body .dq.dq .nb button:focus-visible,html body .dq.dq .b:focus-visible,html body .dq.dq .lien:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+html body .dq.dq input[type=range]{width:100%;max-width:440px;height:36px;margin:0;accent-color:#232127;cursor:pointer}
+html body .dq.dq .prix{display:flex;gap:40px}
+html body .dq.dq .prix b{display:block;font-size:clamp(28px,2.9vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+html body .dq.dq .prix span{font-size:15px;color:var(--m)}
+html body .dq.dq .n{font-size:15px;color:var(--m)!important}
+html body .dq.dq .n.err{color:#B3303D!important;font-weight:600}
+html body .dq.dq .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+html body .dq.dq .b{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:99px;background:#232127;color:#fff;font-size:17px;font-weight:700;line-height:1.2;cursor:pointer;transition:transform .15s,background .15s;text-align:center}
+html body .dq.dq .b:hover{background:#000}html body .dq.dq .b:active{transform:scale(.97)}
+html body .dq.dq .b.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #D3CCE3}html body .dq.dq .b.l:hover{background:#F6F3FC}
+html body .dq.dq .lien{all:unset;min-height:44px;padding:0 8px;display:inline-flex;align-items:center;font-size:16px;font-weight:600;color:var(--m);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+html body .dq.dq .palier{all:unset;justify-self:start;font-size:15px;font-weight:600;color:#5B3CC4;cursor:pointer;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+html body .dq.dq .ok{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;color:var(--t);max-width:440px;line-height:1.45}
+html body .dq.dq .ok input{flex:none;width:24px;height:24px;margin:0;accent-color:#232127}
+html body .dq.dq .vue{position:relative;border-radius:28px;background:linear-gradient(150deg,#F6F1FE,#F1F5FE 55%,#EAF8FB);min-height:600px;overflow:hidden}
+html body .dq.dq .vue>*{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+html body .dq.dq .vue>.on{opacity:1;visibility:visible;transition:opacity .45s .1s,visibility 0s}
+html body .dq.dq .vue canvas#pile{width:100%;height:100%}
+html body .dq.dq .vp{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:36px}
+html body .dq.dq .vp canvas{height:min(540px,100%);width:auto;max-width:100%;background:#fff;box-shadow:-1px 0 0 #E9E5F1,0 2px 4px rgb(40 30 70/.08),0 34px 60px -22px rgb(50 35 95/.35)}
+html body .dq.dq .fe{width:min(410px,100%);aspect-ratio:210/297;background:#fff;box-shadow:0 2px 4px rgb(40 30 70/.08),0 34px 60px -22px rgb(50 35 95/.35);padding:7.2%;display:grid;align-content:start;gap:16px;font-size:11.5px;line-height:1.5;color:var(--t);container-type:inline-size}
+html body .dq.dq .fe .h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+html body .dq.dq .fe .h b{display:block;font-size:25px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+html body .dq.dq .fe .h>div:last-child{text-align:right;font-size:10px}
+html body .dq.dq .fe .cl{min-height:74px}
+html body .dq.dq .fe .cl b{display:block;color:var(--ink);font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+html body .dq.dq .fe .cl em{font-style:normal;color:#8A83A0}
+html body .dq.dq .fe .li small{color:var(--m)}html body .dq.dq .fe .li{display:grid;grid-template-columns:1fr auto auto;gap:4px 18px;padding:12px 0;border-top:1px solid #E6E0F1;border-bottom:1px solid #E6E0F1;color:var(--ink);font-variant-numeric:tabular-nums}
+html body .dq.dq .fe .li small{grid-column:1/-1;font-size:10.5px;color:var(--m)}
+html body .dq.dq .fe .tt{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:19px;color:var(--ink);letter-spacing:-.02em}
+html body .dq.dq .fe .bas{display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:end;font-size:10px}
+html body .dq.dq .fe .bas img{width:86px;height:auto;max-width:none;box-shadow:0 0 0 1px #E6E0F1}
+html body .dq.dq .suite{display:grid;gap:14px;list-style:none;counter-reset:s;max-width:460px}
+html body .dq.dq .suite li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:14px;color:var(--t);font-size:16px;line-height:1.45}
+html body .dq.dq .suite li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#232127;color:#fff;font-size:15px;font-weight:800}
+html body .dq.dq .suite b{display:block;color:var(--ink)}
+html body .dq.dq .apres{display:grid;grid-template-columns:4fr 7fr;gap:56px;padding:110px 0 30px;align-items:start}
+html body .dq.dq .apres h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:14px}
+html body .dq.dq .apres p{color:var(--t)}
+html body .dq.dq .pages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+html body .dq.dq .pages img{width:100%;height:auto;display:block;box-shadow:0 1px 2px rgb(40 30 70/.14),0 26px 50px -26px rgb(50 35 95/.34)}
+@media(max-width:860px){
+.dq{padding:14px 20px 44px}
+html body .dq.dq .top{gap:12px;margin-bottom:14px}html body .dq.dq .pg{gap:6px}html body .dq.dq .pg button{font-size:13px}html body .dq.dq .pg li:not(.ici) button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}html body .dq.dq .pg li{position:relative}html body .dq.dq .pg li.ici button span{white-space:nowrap}
+html body .dq.dq .corps{grid-template-columns:minmax(0,1fr);gap:14px}
+html body .dq.dq .vue{order:-1;height:min(33svh,250px);min-height:222px;border-radius:20px}
+html body .dq.dq .vp{padding:14px}html body .dq.dq .vp>canvas{height:430px;max-width:none;align-self:end}html body .dq.dq .vue>.vp:has(>canvas){padding-bottom:0}
+html body .dq.dq .fe{width:calc(100% - 8px);aspect-ratio:auto;padding:16px 18px;gap:9px;font-size:12px}html body .dq.dq .fe .h b{font-size:20px}html body .dq.dq .fe .h>div:last-child,html body .dq.dq .fe .bas{display:none}html body .dq.dq .fe .h>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;width:100%}html body .dq.dq .fe .h>div:first-child div:nth-child(2){display:none}html body .dq.dq .fe .cl{min-height:21px}html body .dq.dq .fe .cl div{display:none}html body .dq.dq .fe .li{padding:9px 0;gap:1px 12px}html body .dq.dq .fe .li small{font-size:11px}html body .dq.dq .fe .tt{font-size:18px}
+html body .dq.dq .pas{min-height:0;align-content:start;gap:16px;padding:10px 2px}
+html body .dq.dq h1,html body .dq.dq h2{font-size:clamp(29px,8.2vw,36px)}
+html body .dq.dq .act .b{flex:1 1 auto}
+html body .dq.dq .apres{grid-template-columns:minmax(0,1fr);gap:26px;padding:64px 0 10px}html body .dq.dq .pages{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){html body .dq.dq *{transition:none!important}}
+
+html body .dq.dq,html body .dq.dq :is(h1,h2,p,b,span,button,input,label,li,div,em,small,a){font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
+html body .dq.dq :is(h1,h2){font-weight:800!important;letter-spacing:-.035em!important;line-height:1.05!important}
+@media(min-width:861px){html body .dq.dq{padding-top:14px}html body .dq.dq .top{margin-bottom:18px}html body .dq.dq .pas{min-height:min(560px,calc(100svh - 240px));gap:16px;padding:8px 4px}html body .dq.dq .vue{min-height:min(600px,calc(100svh - 240px))}html body .dq.dq .vp{padding:26px}html body .dq.dq .fe{width:auto;height:min(580px,100%);max-width:100%;gap:12px}}
+html body .dq.dq button{letter-spacing:0!important;text-transform:none!important;text-shadow:none!important}
+html body .dq.dq button.b{background:#232127!important;color:#fff!important;border:0!important;border-radius:99px!important;padding:0 30px!important;box-shadow:none!important}html body .dq.dq button.b:hover{background:#000!important}
+html body .dq.dq button.b.l{background:#fff!important;color:#15121F!important;box-shadow:inset 0 0 0 1.5px #D3CCE3!important}html body .dq.dq button.b.l:hover{background:#F6F3FC!important}
+html body .dq.dq .nb button{background:#fff!important;color:#15121F!important;border:1.5px solid #CFC8DF!important;border-radius:14px!important;padding:0!important}html body .dq.dq .nb button:hover{background:#F6F3FC!important}
+html body .dq.dq :is(.lien,.palier,.pg button,.lg button){background:none!important;border:0!important;box-shadow:none!important;white-space:normal!important}html body .dq.dq .lien{color:#5B5670!important}html body .dq.dq .palier{color:#5B3CC4!important;text-align:left!important}html body .dq.dq .pg button{color:#5B5670!important}html body .dq.dq .pg :is(.ici,.fait) button{color:#15121F!important}
+html body .dq.dq .lg button{color:#5B5670!important}html body .dq.dq .lg button[aria-pressed=true]{background:#fff!important;color:#15121F!important;box-shadow:0 1px 4px rgb(40 30 70/.14)!important}
+.dq .fil{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 4px;font-size:15px;font-weight:500;color:#5B5670!important;text-decoration:none}.dq .fil::before{content:"";width:8px;height:8px;margin:0 8px 0 3px;border:solid #5B5670;border-width:0 0 1.8px 1.8px;transform:rotate(45deg)}.dq .fil:hover{text-decoration:underline}
+
+</style>
+<script>
+const J3D=(()=>{const W=152.4,H=228.6,T=9,PI=Math.PI;const VS=`#version 300 es
+in vec3 p; in vec3 n; in vec2 uv; in float m;
+in vec4 o; in float r;               // piles : décalage du carnet (xyz) et apparition (w), rotation
+uniform mat4 V, P; uniform mat3 R;
+out vec3 N, Q; out vec2 U; out float M, A; out vec3 L;
+void main(){ float c=cos(r), s=sin(r); mat2 k=mat2(c,s,-s,c);
+  vec3 a=vec3(k*(p.xy),p.z)+o.xyz; N=R*vec3(k*n.xy,n.z); L=a; vec4 v=V*vec4(a,1.); Q=v.xyz; U=uv; M=m; A=o.w; gl_Position=P*v; }`;const FS=`#version 300 es
+precision highp float; in vec3 N, Q; in vec2 U; in float M, A; in vec3 L; out vec4 C;
+uniform sampler2D cov, pa, pb; uniform float pile;
+float h(float x){ return fract(sin(x*127.1)*43758.5453); }
+void main(){
+  if(M>8.5){ float d=length((U-.5)*2.); float e=exp(-d*d*3.4)-.033; C=vec4(vec3(.20,.17,.28)*0., max(e,0.)*A); return; }
+  if(M>7.5){ vec2 q=abs(U-.5)*2.; float e=(1.-smoothstep(.55,1.,q.x))*(1.-smoothstep(.62,1.,q.y)); C=vec4(0.,0.,0.,e*A); return; }
+  vec3 n=normalize(N); if(!gl_FrontFacing) n=-n; int m=int(M+.5);
+  vec3 b=vec3(.985,.98,.972);
+  if(m==0) b=texture(cov,U).rgb*vec3(.992,.99,.988);
+  else if(m==3) b=texture(pa,U).rgb*vec3(.99,.985,.97);
+  else if(m==4) b=texture(pb,U).rgb*vec3(.99,.985,.97);
+  else if(m==2){ float k=U.y*76.+.25*sin(U.x*9.); float w=fwidth(k); float l=mix(.5,smoothstep(.0,.35,abs(fract(k)-.5)*2.),clamp(1.6-w*1.5,0.,1.));
+    b=mix(vec3(.86,.84,.805),vec3(.98,.968,.945),l)*(.965+.035*h(floor(k))); }
+  vec3 v=normalize(-Q);
+  vec3 key=normalize(vec3(-.42,.62,.78)); float d=clamp(dot(n,key)*.5+.5,0.,1.);
+  vec3 lum=mix(vec3(.70,.69,.75),vec3(1.0,.995,.985),smoothstep(.2,.99,d));
+  if(m==3||m==4||m==5) lum*=1.-.30*exp(-U.x*17.)*step(m==4?0.:-1.,0.)-.16*exp(-(m==4?U.x:1.-U.x)*13.);
+  vec3 r=reflect(-v,n);
+  float f=pow(1.-max(dot(n,v),0.),4.);
+  float g=exp(-pow((r.x+r.y*.55-.62)/.16,2.))*.085+exp(-pow((r.x+r.y*.55+.75)/.3,2.))*.03;     // fenêtre qui glisse sur la couverture mate
+  vec3 c=b*lum; if(m==0||m==1) c+=g*(1.+2.*f); c=min(c,vec3(1.));
+  if(pile>.5) c*=mix(.80,1.,smoothstep(0.,60.,L.z));
+  C=vec4(pow(c,vec3(1.02)),1.)*A;
+}`;const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o};const tr=(x,y,z)=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);const rx=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1])};const ry=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])};const rz=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1])};const persp=(f,a,n,z)=>{const t=1/Math.tan(f/2);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0])};const m3=m=>new Float32Array([m[0],m[1],m[2],m[4],m[5],m[6],m[8],m[9],m[10]]);const ease=t=>t<0?0:t>1?1:t*t*t*(t*(6*t-15)+10);function base(cv){const gl=cv.getContext('webgl2',{alpha:!0,antialias:!0,premultipliedAlpha:!0});if(!gl)return null;const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));['p','n','uv','m','o','r'].forEach((k,i)=>gl.bindAttribLocation(pr,i,k));gl.linkProgram(pr);gl.useProgram(pr);const u=k=>gl.getUniformLocation(pr,k),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);[[0,3,0],[1,3,12],[2,2,24],[3,1,32]].forEach(([i,n,o])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,!1,36,o)});gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);const an=gl.getExtension('EXT_texture_filter_anisotropic');let left=0;const tex=(i,name,src,done)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([250,249,247,255]));gl.uniform1i(u(name),i);const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,!0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));done&&done()};im.src=src};const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);return w/h};return{gl,u,buf,tex,size}}
+const quad=(a,P,n,uv,m)=>{for(const i of[0,1,2,0,2,3])a.push(...P[i],...n,...uv[i],m)};function block(a,z0,z1,x1,front){const y0=1,y1=H-1,e=2;quad(a,[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],[1,0,0],[[0,z0/T],[1,z0/T],[1,z1/T],[0,z1/T]],e);quad(a,[[0,y1,z1],[x1,y1,z1],[x1,y1,z0],[0,y1,z0]],[0,1,0],[[0,z1/T],[1,z1/T],[1,z0/T],[0,z0/T]],e);quad(a,[[0,y0,z0],[x1,y0,z0],[x1,y0,z1],[0,y0,z1]],[0,-1,0],[[0,z0/T],[1,z0/T],[1,z1/T],[0,z1/T]],e);if(front!=null)quad(a,[[0,y0,z1],[x1,y0,z1],[x1,y1,z1],[0,y1,z1]],[0,0,1],[[0,0],[1,0],[1,1],[0,1]],front);}
+function shell(a,cover){const c=.3;quad(a,[[W,0,-c],[0,0,-c],[0,H,-c],[W,H,-c]],[0,0,-1],[[0,0],[1,0],[1,1],[0,1]],1);quad(a,[[0,0,0],[W,0,0],[W,H,0],[0,H,0]],[0,0,1],[[0,0],[1,0],[1,1],[0,1]],1);quad(a,[[W,0,-c],[W,H,-c],[W,H,0],[W,0,0]],[1,0,0],[[0,0],[1,0],[1,1],[0,1]],1);quad(a,[[0,H,-c],[0,H,0],[W,H,0],[W,H,-c]],[0,1,0],[[0,0],[1,0],[1,1],[0,1]],1);quad(a,[[-c,0,-c],[-c,0,T+c],[-c,H,T+c],[-c,H,-c]],[-1,0,0],[[0,0],[1,0],[1,1],[0,1]],1);if(cover){quad(a,[[0,0,T+c],[W,0,T+c],[W,H,T+c],[0,H,T+c]],[0,0,1],[[0,0],[1,0],[1,1],[0,1]],0);quad(a,[[W,0,T],[W,H,T],[W,H,T+c],[W,0,T+c]],[1,0,0],[[0,0],[1,0],[1,1],[0,1]],1);quad(a,[[0,H,T+c],[W,H,T+c],[W,H,T],[0,H,T]],[0,1,0],[[0,0],[1,0],[1,1],[0,1]],1)}}
+function sheet(a,t,lag,z,w,y0,y1,front,back,th){const S=34;let x=0,h=z;const pt=[[0,z,0]];for(let i=0;i<S;i++){const s=(i+.5)/S,f=PI*ease(t*(1+lag)-lag*s)*(1-.004*(1-s))+.0;x+=Math.cos(f)*w/S;h+=Math.sin(f)*w/S;pt.push([x,h,f])}
+for(let i=S-1;i>0;i--)pt[i]=[pt[i][0],pt[i][1],(pt[i][2]+pt[i+1][2])/2,pt[i][2]];pt[0][2]=pt[1][2];for(let i=0;i<S;i++){const A=pt[i],B=pt[i+1],f=B[3]==null?B[2]:B[3],n=[-Math.sin(f),0,Math.cos(f)],u0=i/S,u1=(i+1)/S,o=th;const p=(q,y,k)=>[q[0]-Math.sin(q[2])*k,y,q[1]+Math.cos(q[2])*k];quad(a,[p(A,y0,o),p(B,y0,o),p(B,y1,o),p(A,y1,o)],n,[[u0,0],[u1,0],[u1,1],[u0,1]],front);quad(a,[p(B,y0,0),p(A,y0,0),p(A,y1,0),p(B,y1,0)],[-n[0],0,-n[2]],[[1-u1,0],[1-u0,0],[1-u0,1],[1-u1,1]],back)}}
+function Journal(cv,src,ready){const b=base(cv);if(!b)return null;const{gl,u,buf}=b;let left=1;gl.vertexAttrib4f(4,0,0,0,1);gl.vertexAttrib1f(5,0);gl.uniform1f(u('pile'),0);b.tex(0,'cov',src+'cover.webp',()=>{api.loaded=!0;api.draw();ready&&ready()});b.tex(1,'pa',src+'packing.webp',()=>api.draw());b.tex(2,'pb',src+'reflection.webp',()=>api.draw());let last=null;const LEAF=5;const api={loaded:!1,draw(q){q=q||last;if(!q||!cv.clientWidth)return;last=q;if(!api.loaded)return;const as=b.size(),op=q.open||0,a=[];const fov=.42,fit=Math.min(1,as/.62),D=(H*1.32)/(2*Math.tan(fov/2))/fit/(q.zoom||1),wide=2*D*Math.tan(fov/2);const cx=W/2*(1-ease(op));let V=mul(tr((q.x||0)*wide*as,(q.y||0)*wide,-D),mul(rx(q.pitch||0),mul(ry(q.yaw||0),mul(rz(q.roll||0),tr(-cx-(q.lx||0)*W,-H/2-(q.ly||0)*H,-T/2)))));gl.disable(gl.DEPTH_TEST);gl.depthMask(!1);const yw=q.yaw||0,sw=(Math.abs(Math.cos(yw))*W*(1+ease(op))+Math.abs(Math.sin(yw))*60)*.60+26,sg=[];const g=-H/2-15-(q.ly||0)*0;quad(sg,[[-sw,g-13,0],[sw,g-13,0],[sw,g+13,0],[-sw,g+13,0]],[0,0,1],[[0,0],[1,0],[1,1],[0,1]],9);const Pj=persp(fov,as,D*.35,D*2.2);gl.uniformMatrix4fv(u('P'),!1,Pj);gl.uniformMatrix4fv(u('V'),!1,tr((q.x||0)*wide*as-(q.lx||0)*W,(q.y||0)*wide-(q.ly||0)*H,-D));gl.uniformMatrix3fv(u('R'),!1,m3(V));gl.depthMask(!0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.depthMask(!1);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttrib4f(4,0,0,0,(q.shadow==null?1:q.shadow)*.30);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(sg),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6);gl.vertexAttrib4f(4,0,0,0,1);gl.enable(gl.DEPTH_TEST);gl.depthMask(!0);shell(a,op<=0);const z1=op>0?T-LEAF*.11:T;block(a,0,z1,W-.9,op>0?4:null);if(op>0){for(let i=0;i<LEAF;i++){const k=LEAF-1-i;const t=Math.min(1,Math.max(0,(op-.05-k*.045)/(1-.05-LEAF*.045))),e=ease(t);sheet(a,t,.45,(z1+(LEAF-k)*.11)*(1-e)+(T+.4+(k+1)*.11)*e,W-.9,1,H-1,5,k===LEAF-1?3:5,.02)}
+sheet(a,Math.min(1,op*1.18),.45,T,W,0,H,0,1,.3)}
+gl.uniformMatrix4fv(u('V'),!1,V);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,a.length/9)}};return api}
+function Pile(cv,src){const b=base(cv);if(!b)return null;const{gl,u,buf}=b;gl.uniform1f(u('pile'),1);const a=[];shell(a,!0);block(a,0,T,W-.9,null);for(let i=0;i<a.length;i+=9){a[i]-=W/2;a[i+1]-=H/2}const nb=a.length/9;const s=[];quad(s,[[-W*.92,-H*.80,0],[W*.92,-H*.80,0],[W*.92,H*.80,0],[-W*.92,H*.80,0]],[0,0,1],[[0,0],[1,0],[1,1],[0,1]],8);const all=new Float32Array([...a,...s]);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,all,gl.STATIC_DRAW);const ib=gl.createBuffer(),rnd=i=>{const x=Math.sin(i*91.7+3.1)*43758.5;return x-Math.floor(x)};const PER=20,pos=[];for(let r=0;r<5;r++)for(let c=0;c<5;c++)pos.push([[0,-1,1,-2,2][c],r]);let shown=0,goal=0,raf=0,t0=0,ld=!1;const draw=()=>{const as=b.size(),d=[],sh=[];const n=Math.min(goal,Math.ceil(shown)),piles=Math.max(1,Math.ceil(goal/PER)),cols=Math.min(5,piles),rows=Math.ceil(piles/5);for(let i=0;i<n;i++){const p=(i/PER)|0,k=i%PER,[c,r]=pos[p];const f=Math.min(1,Math.max(0,(shown-i)/14)),e=1-Math.pow(1-f,3);d.push(c*(W+44)+(rnd(i)-.5)*5+(rnd(p+500)-.5)*16,r*(H+50)+(rnd(i+99)-.5)*5+(rnd(p+700)-.5)*14,k*(T+.75)+(1-e)*130,Math.min(1,f*3),(rnd(i+7)-.5)*.055+(rnd(p+900)-.5)*.12)}
+for(let p=0;p<Math.ceil(n/PER);p++){const[c,r]=pos[p],h=Math.min(1,(n-p*PER)/PER);sh.push(c*(W+44)+(rnd(p+500)-.5)*16+10+10*h,r*(H+50)+(rnd(p+700)-.5)*14-6-8*h,-.6,.20+.14*h,(rnd(p+900)-.5)*.12)}
+const fov=.36,wx=(cols*(W+44)+70),dep=(rows-1)*(H+50);const D=Math.max(wx/as,H*1.25+dep*.62+(Math.min(PER,goal))*T*.8)/(2*Math.tan(fov/2))*1.04+dep*.5+110;cam+=(D-cam)*(cam?.09:1);cy+=((dep/2)-cy)*(cam&&cy!==null?.09:1);const V=mul(tr(0,-6,-cam),mul(rx(-.88),mul(rz(-.10),tr(0,-cy,-Math.min(goal,PER)*T*.42))));gl.uniformMatrix4fv(u('P'),!1,persp(fov,as,50,cam*3+2000));gl.uniformMatrix4fv(u('V'),!1,V);gl.uniformMatrix3fv(u('R'),!1,m3(V));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const inst=(D)=>{gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(D),gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,4,gl.FLOAT,!1,20,0);gl.vertexAttribDivisor(4,1);gl.enableVertexAttribArray(5);gl.vertexAttribPointer(5,1,gl.FLOAT,!1,20,16);gl.vertexAttribDivisor(5,1)};gl.disable(gl.DEPTH_TEST);inst(sh);gl.drawArraysInstanced(gl.TRIANGLES,nb,6,sh.length/5);gl.enable(gl.DEPTH_TEST);inst(d);gl.drawArraysInstanced(gl.TRIANGLES,0,nb,n);return Math.abs(D-cam)>1||Math.abs(dep/2-cy)>1};let cam=0,cy=0;const tick=t=>{const dt=Math.min(400,t-t0||16);t0=t;const w=goal+14;if(shown<w)shown=Math.min(w,shown+Math.max(.12,(w-shown)*.0045)*dt);else if(shown>w)shown=Math.max(w,shown-Math.max(.4,(shown-w)*.012)*dt);const mv=draw();raf=(mv||Math.abs(shown-w)>.01)?requestAnimationFrame(tick):0};const api={set(n,now){goal=Math.max(1,Math.min(500,n));if(now)shown=goal+14;if(!raf){t0=0;raf=requestAnimationFrame(tick)}},redraw(){cam=0;if(!raf)raf=requestAnimationFrame(tick)}};b.tex(0,'cov',src+'cover.webp',()=>api.redraw());b.tex(1,'pa',src+'packing.webp');b.tex(2,'pb',src+'reflection.webp');return api}
+return{Journal,Pile,ease}})();
+const DQ={img:'/wp-content/uploads/2026/12/saj-n-',haut:()=>{const m=document.getElementById('masthead')||document.querySelector('header');return (m?Math.min(110,m.offsetHeight):80)+12}};
+(()=>{const root=document.getElementById('dq');if(!root)return;const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T={en:{et:['Copies','School','You'],h0:'How many students leave this year?',p0:'Give each of them a journal before departure. The price updates as you go.',par:'per journal',tot:'in total',go0:'Continue',ret:'Back',h2:'Which school is it for?',p2:'Your quote fills in as you type.',ecole:'School or university',adr:'Billing address',fac:'(optional)',go2:'Continue',e2:'Please write the name of your school.',h3:'Who should we answer?',p3:'Your quote is a PDF, valid for 30 days. Sullivan answers you within 48 hours.',nom:'Your name',mel:'Work email',ok:'I agree that Study Abroad Journal uses this information to answer my request.',go3:'Get my quote',e3:'Please fill in your name, your email, and tick the box.',h4:'Your quote is ready',su:[['Share it.','Send the PDF to whoever signs. The message is ready to copy.'],['Confirm by email.','Reply to Sullivan with your go-ahead, or with any question.'],['Receive the journals.','Order two months before your departure meeting.']],dl:'Download the PDF',cp:'Copy the message',cpd:'Copied',ah:'What your students find inside',ap:'Lists to get ready, questions to settle in, and space to look back once home. A few minutes a week, by hand.',moins:x=>x+' less than in the shop.',tva:'VAT not applicable, art. 293 B of the French Tax Code. In the UK only: import VAT, paid on arrival. Shipping confirmed with your order.',min:'School orders start at 50 copies.',mesure:'From 500 copies, we write you a price for your numbers.',dem:'On request',pal:(n,p)=>'Add '+n+' copies and pay '+p+' each',q:'Quote',date:'Date',val:'Valid until',cli:'Your school',jr:'Guided journal for a stay abroad, in English, 6 × 9 in',du:'Total',sending:'Sending your request…',sent:'Sullivan has your request and answers within 48 hours.',fail:'Your request did not go through. Please send the PDF to hello@study-abroad-journal.com.',pdfko:'The PDF did not load. Try again, or write to hello@study-abroad-journal.com.'},
+fr:{et:['Quantité','École','Vous'],h0:'Combien d’étudiants partent cette année ?',p0:'Donnez-leur un carnet avant le départ. Le prix se met à jour en direct.',par:'par carnet',tot:'au total',go0:'Continuer',ret:'Retour',h2:'C’est pour quelle école ?',p2:'Votre devis se remplit pendant que vous écrivez.',ecole:'École ou université',adr:'Adresse de facturation',fac:'(facultatif)',go2:'Continuer',e2:'Écrivez le nom de votre école.',h3:'À qui répondons‑nous ?',p3:'Votre devis est un PDF, valable 30 jours. Sullivan vous répond sous 48 h.',nom:'Votre nom',mel:'Email professionnel',ok:'J’accepte que Study Abroad Journal utilise ces informations pour répondre à ma demande.',go3:'Recevoir mon devis',e3:'Indiquez votre nom, votre email, et cochez la case.',h4:'Votre devis est prêt',su:[['Partagez-le.','Envoyez le PDF à la personne qui signe. Le message est prêt à copier.'],['Confirmez par mail.','Répondez à Sullivan avec votre accord, ou avec vos questions.'],['Recevez les carnets.','Commandez deux mois avant votre réunion de départ.']],dl:'Télécharger le PDF',cp:'Copier le message',cpd:'Copié',ah:'Ce que vos étudiants vont remplir',ap:'Des listes pour se préparer, des questions pour s’installer, et de la place pour y repenser au retour. Quelques minutes par semaine, à la main.',moins:x=>x+' de moins qu’en boutique.',tva:'TVA non applicable, art. 293 B du CGI. Frais de livraison confirmés à la commande.',min:'Les commandes des écoles démarrent à 50 exemplaires.',mesure:'À partir de 500 exemplaires, nous vous faisons un prix sur mesure.',dem:'Sur demande',pal:(n,p)=>'Ajoutez '+n+' exemplaires et payez '+p+' chacun',q:'Devis',date:'Date',val:'Valable jusqu’au',cli:'Votre école',jr:'Carnet guidé de mobilité, en anglais, 15 × 23 cm',du:'Total',sending:'Envoi de votre demande…',sent:'Sullivan a reçu votre demande et vous répond sous 48 h.',fail:'Votre demande n’est pas partie. Envoyez le PDF à hello@study-abroad-journal.com.',pdfko:'Le PDF n’a pas pu se charger. Réessayez, ou écrivez à hello@study-abroad-journal.com.'}};
+let L=/^fr/i.test(navigator.language||'')?'fr':'en',n=0,max=0,nq=120,fini=false;const t=k=>T[L][k],TI=[[200,20.99],[100,22.55],[50,23.03]];
+const eur=x=>new Intl.NumberFormat(L==='fr'?'fr-FR':'en-IE',{style:'currency',currency:'EUR'}).format(x),pu=q=>TI.find(x=>q>=x[0])[1];
+const PL=J3D.Pile($('pile'),DQ.img);
+const el=(g,x,c)=>{const e=document.createElement(g);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+function feuille(){const f=$('dq-fe'),d=new Date(),v=new Date(d.getTime()+30*864e5),dt=x=>x.toLocaleDateString(L==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'long',year:'numeric'}),q=Math.max(50,nq),sur=q>=500,h=el('div',null,'h'),a=el('div'),b=el('div');a.append(el('b',t('q')),el('div',t('date')+': '+dt(d)),el('div',t('val')+' '+dt(v)));['Reflective Capsule Editions','Sullivan Bouchenoire, EI','Toulouse, France','hello@study-abroad-journal.com'].forEach(x=>b.append(el('div',x)));h.append(a,b);
+const c=el('div',null,'cl'),ec=$('dq-ec').value.trim();c.append(ec?el('b',ec):el('em',t('cli')));[$('dq-no').value.trim(),$('dq-me').value.trim(),$('dq-ad').value.trim()].forEach(x=>x&&c.append(el('div',x)));
+const l=el('div',null,'li');l.append(el('span','Study Abroad Journal'),el('span','× '+q),el('span',sur?t('dem'):eur(pu(q))),el('small',t('jr')));const s=el('div',null,'tt');s.append(el('span',t('du')),el('span',sur?t('dem'):eur(pu(q)*q)));const k=el('div',null,'bas'),cv=el('img');cv.src=DQ.img+'cover.webp';cv.alt='';k.append(cv,el('div',t('tva')));f.replaceChildren(h,c,l,s,k)}
+function peint(){feuille()}
+function nombre(v,src){let x=Math.round(+v||0);nq=Math.max(50,Math.min(5000,x));const q=nq,sur=q>=500;if(src!=='nb')$('dq-nb').value=q;if(src!=='rg')$('dq-rg').value=Math.min(500,q);$('dq-pu').textContent=sur?t('dem'):eur(pu(q));$('dq-tt').textContent=eur(pu(q)*q);$('dq-ttb').hidden=sur;$('dq-note').textContent=x<50?t('min'):sur?t('mesure'):t('moins')(eur((24.99-pu(q))*q))+' '+t('tva');const s=TI.slice().reverse().find(z=>z[0]>q);$('dq-pal').hidden=!s;if(s){$('dq-pal').textContent=t('pal')(s[0]-q,eur(s[1]));$('dq-pal').onclick=()=>nombre(s[0])}if(PL)PL.set(Math.min(500,q),calme);feuille()}
+function va(k,foc=true){n=k;max=Math.max(max,k);root.querySelectorAll('.pas').forEach((p,i)=>{p.classList.toggle('ici',i===n);p.classList.toggle('avant',i<n);p.inert=i!==n});root.querySelectorAll('.vue>*').forEach((v,i)=>v.classList.toggle('on',i===Math.min(n,1)));[...$('dq-pg').children].forEach((l,i)=>{l.className=i===n?'ici':i<n?'fait':'';const b=l.firstChild;b.disabled=i>max||fini;if(i===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});if(n>=1)feuille();if(n===0&&PL)PL.redraw();const p=root.querySelector('.pas.ici');if(foc){const h=p.querySelector('h1,h2');h.tabIndex=-1;h.style.outline='0';h.focus({preventScroll:true});const y=root.getBoundingClientRect().top;if(y<-40)scrollTo({top:y+scrollY-DQ.haut(),behavior:calme?'auto':'smooth'})}}
+function suite(){if(n===1&&!$('dq-ec').value.trim()){$('dq-e2').textContent=t('e2');$('dq-ec').setAttribute('aria-invalid','true');$('dq-ec').focus();return}$('dq-e2').textContent='';$('dq-ec').removeAttribute('aria-invalid');va(n+1)}
+function langue(l){L=l;root.lang=l;root.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));root.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));$('dq-pg').replaceChildren(...t('et').map((x,i)=>{const li=el('li'),b=el('button');b.type='button';b.append(el('i'),el('span',(i+1)+'. '+x));b.addEventListener('click',()=>va(i));li.append(b);return li}));$('dq-su').replaceChildren(...t('su').map(([a,b])=>{const li=el('li'),d=el('div');d.append(el('b',a),b);li.append(d);return li}));$('dq-nb').setAttribute('aria-label',t('h0'));$('dq-rg').setAttribute('aria-label',t('h0'));nombre($('dq-nb').value);peint();va(n,false)}
+root.querySelectorAll('.lg button').forEach(b=>b.addEventListener('click',()=>langue(b.dataset.l)));root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',suite));root.querySelectorAll('[data-ret]').forEach(b=>b.addEventListener('click',()=>va(n-1)));root.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>nombre(nq+ +b.dataset.d)));
+$('dq-nb').addEventListener('input',e=>{if(e.target.value)nombre(e.target.value,'nb')});$('dq-nb').addEventListener('change',()=>nombre(nq));$('dq-rg').addEventListener('input',e=>nombre(e.target.value,'rg'));['dq-ec','dq-ad','dq-no','dq-me'].forEach(i=>$(i).addEventListener('input',()=>{$(i).removeAttribute('aria-invalid');$('dq-e2').textContent=$('dq-e3').textContent='';feuille()}));
+root.querySelector('form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')&&n<2){e.preventDefault();suite()}});
+root.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(n!==2)return;const a=!$('dq-no').value.trim(),b=!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('dq-me').value.trim()),c=!$('dq-ok').checked;$('dq-no').setAttribute('aria-invalid',a);$('dq-me').setAttribute('aria-invalid',b);$('dq-e3').textContent=a||b||c?t('e3'):'';if(a||b||c){(a?$('dq-no'):b?$('dq-me'):$('dq-ok')).focus();return}fini=true;va(3);$('dq-fin').textContent=t('sending');envoi()});
+const NO=(()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return 'SAJ-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()})();
+let LIB=null;const lib=()=>window.jspdf?Promise.resolve():LIB||(LIB=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=()=>{LIB=null;s.remove();ko()};document.head.append(s)}));
+function pdf(){const J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:'a4'}),fr=L==='fr',q=nq,sur=q>=500,d=new Date(),jj=x=>x.toLocaleDateString(fr?'fr-FR':'en-GB'),e=x=>fr?x.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\s/g,' ')+' €':'€'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}),v=i=>$(i).value.trim(),R={align:'right'},gras=g=>doc.setFont('helvetica',g?'bold':'normal'),noir=()=>doc.setTextColor(27,23,41),gris=()=>doc.setTextColor(90,85,110);
+gras(1);doc.setFontSize(20);noir();doc.text(t('q'),20,26);gras(0);doc.setFontSize(10);gris();doc.text((fr?'N° ':'No. ')+NO,20,33);doc.text((fr?'Date : ':'Date: ')+jj(d),20,38);doc.text((fr?'Valable jusqu\'au ':'Valid until ')+jj(new Date(d.getTime()+30*864e5)),20,43);
+noir();['Reflective Capsule Editions','Sullivan Bouchenoire, EI','14 Avenue du Professeur Jean Dausset','31300 Toulouse, France','SIRET 938 464 096 00032','hello@study-abroad-journal.com'].forEach((l,i)=>doc.text(l,190,22+i*5,R));
+gras(1);doc.text('Client',20,62);gras(0);[].concat(doc.splitTextToSize(v('dq-ec'),90),v('dq-no'),v('dq-me'),v('dq-ad')?doc.splitTextToSize(v('dq-ad'),90):[]).forEach((l,i)=>doc.text(l,20,68+i*5));
+let y=104;doc.setFillColor(245,242,251);doc.rect(20,y,170,9,'F');gras(1);doc.text(fr?'Désignation':'Item',23,y+6);doc.text(fr?'Qté':'Qty',120,y+6,R);doc.text(fr?'Prix unitaire':'Unit price',152,y+6,R);doc.text('Total',187,y+6,R);gras(0);
+const des=doc.splitTextToSize(fr?'Study Abroad Journal, carnet guidé de mobilité, broché, en anglais, 15 x 23 cm':'Study Abroad Journal, guided paperback journal, in English, 6 x 9 inches',84),tot=Math.round(q*pu(q)*100)/100;doc.text(des,23,y+16);doc.text(String(q),120,y+16,R);doc.text(sur?t('dem'):e(pu(q)),152,y+16,R);doc.text(sur?t('dem'):e(tot),187,y+16,R);
+y+=22+des.length*5;doc.setDrawColor(230,224,242);doc.line(20,y,190,y);gras(1);doc.setFontSize(12);doc.text(fr?'Total net à payer':'Total due',152,y+8,R);doc.text(sur?t('dem'):e(tot),187,y+8,R);gras(0);doc.setFontSize(9);gris();
+const n=(fr?['TVA non applicable, art. 293 B du CGI.','Frais de livraison précisés à la confirmation de commande.','Paiement adapté au fonctionnement de votre établissement.','Commande minimum : 50 exemplaires. Devis valable 30 jours.']:['VAT not applicable, art. 293 B of the French Tax Code.','In the UK only: import VAT, paid on arrival.','Shipping costs confirmed with your order.','Payment terms adapted to your institution.','Minimum order: 50 copies. Quote valid for 30 days.']);n.forEach((l,i)=>doc.text(l,20,y+22+i*5));doc.text(fr?'Bon pour accord (date, signature et cachet) :':'Approved (date, signature and stamp):',20,y+30+n.length*5);return doc}
+async function telecharge(){const b=$('dq-dl');b.disabled=true;try{await lib();pdf().save((L==='fr'?'Devis ':'Quote ')+NO+'.pdf')}catch(x){$('dq-fin').textContent=t('pdfko')}b.disabled=false}
+let ETAT='sending';async function envoi(){const a=root.dataset.ajax;lib().catch(()=>{});try{const c=await(await fetch(a+'?action=saj_quote_nonce',{credentials:'same-origin',cache:'no-store'})).json(),d=new FormData();[['action','saj_quote'],['nonce',c.n],['no',NO],['lang',L],['school',$('dq-ec').value.trim()],['name',$('dq-no').value.trim()],['email',$('dq-me').value.trim()],['addr',$('dq-ad').value.trim()],['qty',nq]].forEach(x=>d.append(...x));const r=await(await fetch(a,{method:'POST',body:d,credentials:'same-origin'})).json();ETAT=r&&r.success?'sent':'fail'}catch(x){ETAT='fail'}$('dq-fin').textContent=t(ETAT);$('dq-fin').classList.toggle('err',ETAT==='fail')}
+const message=()=>{const q=nq,p=q>=500?'':eur(pu(q));return L==='fr'?'Bonjour,\n\nJ’aimerais donner un carnet guidé à chacun des '+q+' étudiants que nous envoyons à l’étranger cette année. Il est imprimé, en anglais, à remplir avant le départ, pendant le séjour et au retour.\n\n'+(p?'Le prix est de '+p+' par étudiant, soit '+eur(pu(q)*q)+' au total, hors livraison. ':'')+'Le devis est en pièce jointe, valable 30 jours.\n\nÊtes-vous d’accord ?':'Hello,\n\nI would like us to give a guided journal to each of the '+q+' students we send abroad this year. It is printed, in English, for before departure, during the stay and the return home.\n\n'+(p?'The price is '+p+' per student, so '+eur(pu(q)*q)+' in total, plus shipping. ':'')+'The quote is attached, valid for 30 days.\n\nDo you agree?'};
+$('dq-cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message())}catch(e){const a=el('textarea',message());document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('dq-cp').textContent=t('cpd');setTimeout(()=>$('dq-cp').textContent=t('cp'),2200)});$('dq-dl').addEventListener('click',telecharge);
+if(PL)addEventListener('resize',()=>PL.redraw());document.fonts.ready.then(peint);const m=/[?&]copies=(\d+)/.exec(location.search);if(m)$('dq-nb').value=m[1];langue(L)})();
+
+</script>
+<?php return ob_get_clean();
+} );
