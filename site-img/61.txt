@@ -1,0 +1,81 @@
+/**
+ * SAJ : retouches du 24/12/2026, demandées par Sullivan. Partners (photo du haut, partenaires une seule fois, étapes sans trait),
+ * About (parcours et valeurs sans traits noirs), « Get the journal » partout, pages plus légères et passages doux d'une page à l'autre.
+ * Écrit par Claude. Retour arrière : désactiver ce snippet.
+ */
+if ( ! defined( 'ABSPATH' ) || defined( 'SAJ_RETOUCHES' ) ) { return; }
+define( 'SAJ_RETOUCHES', 1 );
+
+/* ---------- 1. Textes et photo ---------- */
+function saj_rt_contenu( $h ) {
+	if ( ! is_string( $h ) || '' === $h ) { return $h; }
+	$h = str_replace( 'Get my journal', 'Get the journal', $h );
+	if ( function_exists( 'is_page' ) && is_page( 'partners' ) ) {
+		$src = content_url( '/uploads/2026/12/saj-journals-named-pigeonholes.webp' );
+		$h = preg_replace( '~<img\b[^>]*\bwp-image-1083\b[^>]*>~', '<img src="' . esc_url( $src ) . '" width="1200" height="900" fetchpriority="high" decoding="async" class="saj-casiers" alt="Study Abroad Journals in wooden pigeonholes, one for each student, with their name and city">', $h, 1 );
+		$h = preg_replace( "~(<div class='sj-partners'>.*?</div>)\s*<div class='chips'[^>]*>.*?</div>~s", '$1', $h, 1 );
+	}
+	return $h;
+}
+add_filter( 'elementor/frontend/the_content', 'saj_rt_contenu', 99 );
+
+/* ---------- 2. Styles ---------- */
+add_action( 'wp_head', function () {
+	if ( function_exists( 'is_checkout' ) && ( is_checkout() || is_cart() ) ) { return; }
+	?>
+<style id="saj-retouches">
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+header#masthead{view-transition-name:saj-tete}
+::view-transition-group(saj-tete){z-index:5;animation-duration:0s}
+::view-transition-old(saj-tete){display:none}
+::view-transition-new(saj-tete){animation:none}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+<?php if ( is_page( array( 'inside', 'gift', 'about', 'partners' ) ) ) : ?>
+html body .saj :is(.sj-g3,.sj-g4)>.sj-card.sj-card.sj-card{padding:26px 26px 28px!important;border:1px solid #E8E2F4!important;border-radius:22px!important;background:#fff!important}
+html body .saj .sj-g3.sj-g3{gap:20px!important}
+<?php endif; if ( is_page( 'about' ) ) : ?>
+html body .saj .sj-g4.sj-g4{position:relative;gap:28px!important}
+html body .saj .sj-g4.sj-g4::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:2px;background:linear-gradient(90deg,#C9A6FF,#A9BDF7 55%,#8FE3EA)}
+html body .saj .sj-g4>.sj-card.sj-card.sj-card{position:relative;padding:34px 0 0!important;border:0!important;border-radius:0!important;background:none!important}
+html body .saj .sj-g4>.sj-card.sj-card::before{content:"";display:block;position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #A46DFA;box-sizing:border-box;box-shadow:0 0 0 6px #fff}
+html body .saj .sj-g4>.sj-card:nth-child(2)::before{border-color:#8B86F5}
+html body .saj .sj-g4>.sj-card:nth-child(3)::before{border-color:#6FA8EE}
+html body .saj .sj-g4>.sj-card:nth-child(4)::before{border-color:#3FC3D0}
+@media (max-width:860px){
+html body .saj .sj-g4.sj-g4{gap:26px!important}
+html body .saj .sj-g4.sj-g4::before{left:7px;right:auto;top:8px;bottom:30px;width:2px;height:auto;background:linear-gradient(#C9A6FF,#A9BDF7 55%,#8FE3EA)}
+html body .saj .sj-g4>.sj-card.sj-card.sj-card{padding:0 0 0 36px!important}
+html body .saj .sj-g4>.sj-card.sj-card::before{top:6px}
+}
+<?php endif; if ( is_page( 'partners' ) ) : ?>
+html body .saj .sj-step.sj-step .n.n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#232127;color:#fff!important;-webkit-text-fill-color:#fff;font-size:17px;font-weight:800;line-height:1}
+html body .saj .elementor-element-544b511.elementor-element-544b511::after{content:none!important}
+html body .saj .elementor-element-544b511.elementor-element-544b511,html body .saj .elementor-element-544b511.elementor-element-544b511 *{animation:none!important;transform:none!important}
+html body .saj .elementor-element-544b511 img.saj-casiers{display:block;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:cover;border-radius:28px!important;mix-blend-mode:normal!important;filter:none!important;box-shadow:none!important}
+@media (max-width:860px){html body .saj .elementor-element-544b511 img.saj-casiers{border-radius:20px!important}}
+<?php endif; ?>
+</style>
+<?php if ( is_page( 'gift' ) ) : ?>
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/wp-content/uploads/2026/12/saj-n-bouquet.webp" imagesrcset="/wp-content/uploads/2026/12/saj-n-bouquet-780.webp 780w, /wp-content/uploads/2026/12/saj-n-bouquet.webp 1300w" imagesizes="(max-width:860px) 100vw, 50vw">
+	<?php
+	endif;
+}, 150 );
+
+/* ---------- 3. Vitesse : pas de fichiers de boutique ni de polices inutilisées sur les pages de contenu ---------- */
+function saj_rt_page_contenu() {
+	if ( is_admin() || is_user_logged_in() || ! function_exists( 'is_woocommerce' ) ) { return false; }
+	return is_front_page() || is_singular( 'post' ) || is_category() || is_page( array( 'inside', 'gift', 'about', 'partners', 'blog', 'buy-on-amazon' ) );
+}
+function saj_rt_retire() {
+	if ( ! saj_rt_page_contenu() ) { return; }
+	foreach ( array( 'woocommerce-layout', 'woocommerce-smallscreen', 'woocommerce-general', 'hfe-woo-product-grid', 'hfe-widgets-style', 'hfe-elementor-icons', 'hfe-icons-list', 'hfe-social-icons', 'hfe-social-share-icons-brands', 'hfe-social-share-icons-fontawesome', 'hfe-nav-menu-icons', 'sib-front-css', 'elementor-gf-local-opensans', 'elementor-gf-local-robotoslab', 'elementor-gf-local-roboto' ) as $f ) { wp_dequeue_style( $f ); }
+	foreach ( array( 'wc-add-to-cart', 'wc-jquery-blockui', 'woocommerce', 'wc-cart-fragments' ) as $f ) { wp_dequeue_script( $f ); }
+}
+add_action( 'wp_enqueue_scripts', 'saj_rt_retire', 9999 );
+add_action( 'wp_print_styles', 'saj_rt_retire', 9999 );
+add_action( 'wp_footer', 'saj_rt_retire', 1 );
+
+/* ---------- 4. La page suivante se charge dès le survol ou l'appui, jamais le panier ni le paiement ---------- */
+add_filter( 'wp_speculation_rules_configuration', function ( $c ) { return is_array( $c ) ? array( 'mode' => 'prefetch', 'eagerness' => 'moderate' ) : $c; } );
+add_filter( 'wp_speculation_rules_href_exclude_paths', function ( $l ) { return array_merge( (array) $l, array( '/cart/*', '/order/*', '/checkout/*', '/checkout-link/*', '/my-account/*', '/shop/*' ) ); } );
