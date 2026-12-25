@@ -1,0 +1,163 @@
+/* SAJ - Départ et inscription (Claude, 25/12)
+ * 1. « When are you leaving? » après la checklist (snippet 39) : un clic, la réponse va sur la fiche Brevo.
+ * 2. Page de merci : « Want a few ideas during your trip? », puis la même question. Jamais sur un cadeau.
+ * Rien ne s'affiche tant que SAJ_DEP_ON est à false ; le bloc de la page de merci attend aussi le numéro de liste.
+ */
+if ( ! defined( 'ABSPATH' ) ) { return; }
+define( 'SAJ_DEP_ON', false );  // true quand les champs DEPARTURE et DEPARTURE_ANSWERED_ON existent dans Brevo
+define( 'SAJ_DEP_LISTE', 0 );   // numéro de la liste « Buyers - trip ideas »
+
+function saj_dep_choix() { return array( 1 => 'Within 2 months', 2 => 'Later this year', 3 => 'Next year', 4 => 'I’m already there' ); }
+function saj_dep_pret() { return SAJ_DEP_ON && function_exists( 'saj_lm_brevo' ); }
+function saj_dep_cle( $email ) { return 'saj_dep_' . md5( strtolower( $email ) ); }
+function saj_dep_ok( $r ) { return in_array( $r['code'], array( 200, 201, 204 ), true ); }
+function saj_dep_non( $code ) { wp_send_json( array( 'ok' => false ), $code ); }
+
+function saj_dep_boutons() {
+	$h = '<div class="sj-dep-q" role="group" aria-label="When are you leaving?">';
+	foreach ( saj_dep_choix() as $k => $t ) { $h .= '<button type="button" data-d="' . $k . '">' . esc_html( $t ) . '</button>'; }
+	return $h . '</div><p class="sj-dep-e" role="alert"></p>';
+}
+function saj_dep_avion( $pose ) {
+	return '<img src="' . esc_url( content_url( '/uploads/2026/12/saj-mail-avion-' . $pose . '.png' ) ) . '" width="84" height="84" alt="" loading="lazy" decoding="async">';
+}
+function saj_dep_tete( $titre, $texte, $pose ) {
+	return '<div class="sj-dep-t"><div><h2>' . $titre . '</h2><p>' . $texte . '</p></div>' . saj_dep_avion( $pose ) . '</div>';
+}
+
+/* Retient une heure qui vient de demander la checklist : seule cette adresse peut répondre. Le snippet 39 n'est pas touché. */
+function saj_dep_retenir() {
+	if ( ! saj_dep_pret() || ! empty( $_POST['website'] ) || ! isset( $_POST['n'], $_POST['email'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['n'] ) ), 'saj_lm' ) ) { return; }
+	$email = sanitize_email( wp_unslash( $_POST['email'] ) );
+	if ( is_email( $email ) ) { set_transient( saj_dep_cle( $email ), 1, HOUR_IN_SECONDS ); }
+}
+add_action( 'wp_ajax_saj_lm_subscribe', 'saj_dep_retenir', 1 );
+add_action( 'wp_ajax_nopriv_saj_lm_subscribe', 'saj_dep_retenir', 1 );
+
+/* La commande, si la clé est la bonne et si ce n'est ni un cadeau ni une commande annulée. */
+function saj_dep_commande( $id, $cle ) {
+	$o = function_exists( 'wc_get_order' ) ? wc_get_order( absint( $id ) ) : false;
+	if ( ! $o instanceof WC_Order || ! $cle || ! hash_equals( $o->get_order_key(), (string) $cle ) ) { return false; }
+	if ( ! function_exists( 'saj_est_cadeau' ) || saj_est_cadeau( $o ) ) { return false; }
+	return $o->has_status( array( 'pending', 'on-hold', 'processing' ) ) && is_email( $o->get_billing_email() ) ? $o : false;
+}
+
+function saj_dep_ajax() {
+	nocache_headers();
+	if ( ! saj_dep_pret() ) { saj_dep_non( 404 ); }
+	if ( ! isset( $_POST['n'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['n'] ) ), 'saj_lm' ) ) { saj_dep_non( 403 ); }
+	$ipk  = 'saj_dep_rl_' . md5( saj_lm_ip() );
+	$hits = (int) get_transient( $ipk );
+	if ( $hits >= 12 ) { saj_dep_non( 429 ); }
+	set_transient( $ipk, $hits + 1, 10 * MINUTE_IN_SECONDS );
+
+	$faire = isset( $_POST['faire'] ) ? sanitize_key( wp_unslash( $_POST['faire'] ) ) : '';
+	$cmd   = isset( $_POST['cmd'] ) ? absint( $_POST['cmd'] ) : 0;
+	$ordre = false;
+	if ( $cmd ) {
+		$ordre = saj_dep_commande( $cmd, isset( $_POST['cle'] ) ? sanitize_text_field( wp_unslash( $_POST['cle'] ) ) : '' );
+		if ( ! $ordre || ! SAJ_DEP_LISTE ) { saj_dep_non( 403 ); }
+		$email = $ordre->get_billing_email();
+	} else {
+		$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+		if ( ! is_email( $email ) || ! get_transient( saj_dep_cle( $email ) ) ) { saj_dep_non( 403 ); }
+	}
+
+	if ( 'oui' === $faire && $ordre ) {
+		$a = array( 'OPT_IN' => true, 'CONTACT_SOURCE' => 'Order: trip ideas' );
+		if ( $ordre->get_billing_first_name() ) { $a['PRENOM'] = $ordre->get_billing_first_name(); }
+		$r = saj_lm_brevo( 'POST', '/contacts', array( 'email' => $email, 'attributes' => $a, 'listIds' => array( (int) SAJ_DEP_LISTE ), 'updateEnabled' => true ) );
+		if ( ! saj_dep_ok( $r ) ) { saj_dep_non( 500 ); }
+		$ordre->update_meta_data( '_saj_idees_ok', gmdate( 'c' ) );
+		$ordre->save();
+		wp_send_json( array( 'ok' => true ) );
+	}
+	if ( 'quand' === $faire ) {
+		if ( $ordre && ! $ordre->get_meta( '_saj_idees_ok' ) ) { saj_dep_non( 403 ); }
+		$d = isset( $_POST['d'] ) ? absint( $_POST['d'] ) : 0;
+		if ( ! isset( saj_dep_choix()[ $d ] ) ) { saj_dep_non( 400 ); }
+		$r = saj_lm_brevo( 'PUT', '/contacts/' . rawurlencode( strtolower( $email ) ), array( 'attributes' => array( 'DEPARTURE' => $d, 'DEPARTURE_ANSWERED_ON' => wp_date( 'Y-m-d' ) ) ) );
+		if ( ! saj_dep_ok( $r ) ) { saj_dep_non( 500 ); }
+		wp_send_json( array( 'ok' => true ) );
+	}
+	saj_dep_non( 400 );
+}
+add_action( 'wp_ajax_saj_depart', 'saj_dep_ajax' );
+add_action( 'wp_ajax_nopriv_saj_depart', 'saj_dep_ajax' );
+
+/* ---------- Page de merci, juste sous « What happens next? » ---------- */
+add_action( 'woocommerce_thankyou', function ( $id ) {
+	if ( ! saj_dep_pret() || ! SAJ_DEP_LISTE ) { return; }
+	$o = wc_get_order( $id );
+	if ( ! $o || ! saj_dep_commande( $id, $o->get_order_key() ) || $o->get_meta( '_saj_idees_ok' ) ) { return; }
+	echo '<section class="sj-dep" data-cmd="' . absint( $id ) . '" data-cle="' . esc_attr( $o->get_order_key() ) . '" aria-live="polite">'
+		. saj_dep_tete( 'Want a few ideas during your trip?', 'For the first days, the way back home, and the moments in between. A few emails a year.', 'think' )
+		. '<button type="button" class="sj-dep-b">Yes, send them</button><p class="sj-dep-e" role="alert"></p><small>You can stop them at any time.</small></section>';
+}, 6 );
+
+/* ---------- Styles, modèles et script ---------- */
+add_action( 'wp_footer', function () {
+	if ( ! saj_dep_pret() ) { return; }
+	?>
+<style id="saj-depart">
+html body .sj-dep{box-sizing:border-box;margin:16px 0;padding:18px 20px 20px;border:1px solid #E5E5E5;border-radius:18px;background:#fff;color:#15121F;font-family:"Plus Jakarta Sans",system-ui,sans-serif;text-align:left}
+html body .sj-dep *{box-sizing:border-box}
+html body .sj-dep-t{display:flex;gap:12px;align-items:center;justify-content:space-between}
+html body .sj-dep-t img{flex:none;width:84px;height:auto;margin:0}
+html body .sj-dep h2{margin:0 0 8px!important;padding:0!important;font:800 20px/1.25 "Plus Jakarta Sans",system-ui,sans-serif!important;letter-spacing:-.02em!important;color:#15121F!important;text-align:left!important;text-wrap:balance}
+html body .sj-dep-t p{margin:0!important;font-size:15px!important;line-height:1.5!important;color:#4F4A63!important;text-wrap:pretty}
+html body .sj-dep-q{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+html body .sj-dep-q button{min-height:48px;margin:0;padding:8px 6px;border:1px solid #D9D5E3!important;border-radius:14px!important;background:#fff!important;color:#15121F!important;font:600 14.5px/1.25 "Plus Jakarta Sans",system-ui,sans-serif!important;white-space:normal!important;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+html body .sj-dep-q button.on{background:#EFE6FF!important;border-color:#8A63E8!important}
+@media (hover:hover){html body .sj-dep-q button:hover{background:#F7F4FE!important;border-color:#8A63E8!important}}
+html body .sj-dep button:active{transform:scale(.98)}
+html body .sj-dep button:focus-visible{outline:3px solid rgba(123,79,230,.35)!important;outline-offset:2px}
+html body .sj-dep button[disabled]{cursor:wait}
+html body .sj-dep .sj-dep-b{display:block;width:100%;min-height:54px;margin:18px 0 0;padding:0 20px;border:0!important;border-radius:999px!important;background:#232127!important;color:#fff!important;font:700 16px/1 "Plus Jakarta Sans",system-ui,sans-serif!important;cursor:pointer}
+html body .sj-dep small{display:block;margin-top:10px;font-size:13px;line-height:1.5;color:#5B556B;text-align:center}
+html body .sj-dep .sj-dep-e{margin:10px 0 0!important;font-size:14px!important;line-height:1.5!important;color:#B42318!important}
+html body .sj-dep .sj-dep-e:empty{display:none}
+html body .saj-lm .sj-dep{max-width:480px}
+html body .sj-dep.sj-dep-in{animation:sjDep .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sjDep{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){html body .sj-dep.sj-dep-in{animation:none}}
+</style>
+<template id="sj-dep-1"><?php echo saj_dep_tete( 'When are you leaving?', 'So we send you the right ideas at the right time.', 'think' ) . saj_dep_boutons(); // phpcs:ignore ?></template>
+<template id="sj-dep-2"><?php echo saj_dep_tete( 'Done,<br>talk to you soon!', 'One last thing:<br>when are you leaving?', 'think' ) . saj_dep_boutons(); // phpcs:ignore ?></template>
+<template id="sj-dep-3"><?php echo saj_dep_tete( 'Got it, thank you!', 'We’ll keep that in mind for the next emails.', 'joy' ); // phpcs:ignore ?></template>
+<script>
+(function(){
+var A=<?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>;
+function met(s,n){s.replaceChildren(document.getElementById('sj-dep-'+n).content.cloneNode(true));s.classList.remove('sj-dep-in');void s.offsetWidth;s.classList.add('sj-dep-in');}
+function envoie(s,plus){
+ return fetch(A+'?action=saj_lm_nonce',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json();}).then(function(x){
+  var d=new FormData(),k;d.append('action','saj_depart');d.append('n',x.n);
+  if(s.dataset.cmd){d.append('cmd',s.dataset.cmd);d.append('cle',s.dataset.cle);}else{d.append('email',s._mail||'');}
+  for(k in plus){d.append(k,plus[k]);}
+  return fetch(A,{method:'POST',credentials:'same-origin',body:d});
+ }).then(function(r){return r.json();}).then(function(r){if(!r||!r.ok){throw 0;}});
+}
+function brancher(s){
+ s.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b||s._pris){return;}
+  var d=b.dataset.d,tous=s.querySelectorAll('button'),err=s.querySelector('.sj-dep-e');
+  s._pris=true;err.textContent='';b.classList.add('on');tous.forEach(function(x){x.disabled=true;});
+  envoie(s,d?{faire:'quand',d:d}:{faire:'oui'}).then(function(){met(s,d?3:2);},function(){
+   b.classList.remove('on');tous.forEach(function(x){x.disabled=false;});err.textContent='Something went wrong. Please try again.';
+  }).then(function(){s._pris=false;});
+ });
+}
+document.querySelectorAll('.sj-dep').forEach(brancher);
+document.querySelectorAll('.saj-lm').forEach(function(box){
+ new MutationObserver(function(l,o){
+  if(!box.classList.contains('is-done')){return;}
+  o.disconnect();
+  var f=box.querySelector('form'),apres=box.querySelector('.saj-lm-dl');if(!f||!apres){return;}
+  var s=document.createElement('section');s.className='sj-dep';s.setAttribute('aria-live','polite');s._mail=f.email.value.trim();
+  met(s,1);brancher(s);apres.after(s);
+ }).observe(box,{attributes:true,attributeFilter:['class']});
+});
+})();
+</script>
+	<?php
+}, 40 );
