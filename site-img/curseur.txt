@@ -1,0 +1,41 @@
+/* SAJ - Curseur page vide / page remplie (/inside/), 25/12/2026. Retour arrière : désactiver ce snippet, puis vider le cache. */
+add_action('wp_footer', function () {
+	if (!is_page(1727)) return;
+	$u = 'https://study-abroad-journal.com/wp-content/uploads/2026/12/';
+	$html = <<<'HTML'
+<style>
+html body .s3 .scene .cv{position:absolute;z-index:2;right:max(20px,calc(50vw - 596px));top:50%;width:var(--cw,540px);height:var(--ch,675px);transform:translateY(-50%);border-radius:24px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;--x:8%;opacity:0;visibility:hidden;transition:opacity .2s ease-out,visibility 0s .2s}
+html body .s3 .scene.cvon .cv{opacity:1;visibility:visible;transition:opacity .42s ease-out .1s,visibility 0s .1s}
+html body .s3 .scene canvas{transition:opacity .42s ease-out}
+html body .s3 .scene.cvon canvas{opacity:0;pointer-events:none;transition:opacity .2s ease-out .3s}
+.cv .im{position:absolute;inset:0;background-size:cover;background-position:center}
+.cv .pl{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cv .ba{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff}
+.cv .ro{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.cv .ro svg{width:26px;height:26px;display:block}
+.cv:focus{outline:none}.cv:focus-visible{outline:3px solid #8b6cf0;outline-offset:3px}
+html body .s3 .pas[data-p="3"]>div{max-width:min(520px,calc(100% - var(--cw,540px) - 32px))}
+html body .s3 .pas p.ai{font-size:15px}
+@media(max-width:860px){html body .s3 .scene .cv{right:auto;left:50%;top:14px;transform:translateX(-50%);border-radius:20px}html body .s3 .pas[data-p="3"]>div{max-width:520px}html body .s3 .pas[data-p="3"]{padding-top:var(--cp)!important}}
+@media(prefers-reduced-motion:reduce){html body .s3 .scene .cv,html body .s3 .scene.cvon .cv,html body .s3 .scene canvas,html body .s3 .scene.cvon canvas{transition:none}}
+</style>
+<script>
+(function(){var s=document.querySelector('.s3 .scene'),p=s&&s.querySelector('.pas[data-p="3"]');if(!p||s.querySelector('.cv'))return;
+var t=p.firstElementChild,a=document.createElement('p');a.className='ai';a.textContent='Drag the bar and watch it fill.';t.appendChild(a);
+var c=document.createElement('div');c.className='cv';c.tabIndex=0;[['role','slider'],['aria-label','Fill the journal page'],['aria-valuemin','0'],['aria-valuemax','100']].forEach(function(k){c.setAttribute(k[0],k[1])});
+c.innerHTML='<div class="im"></div><div class="im pl"></div><div class="ba"><span class="ro"><svg viewBox="0 0 24 24" fill="none" stroke="#15121F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>';s.appendChild(c);
+var v=8,g=null;function regle(n){v=Math.max(0,Math.min(100,n));c.style.setProperty('--x',v+'%');c.setAttribute('aria-valuenow',Math.round(v));c.setAttribute('aria-valuetext',Math.round(v)+'% filled')}
+function va(e){var r=c.getBoundingClientRect();regle((e.clientX-r.left)/r.width*100)}
+c.addEventListener('pointerdown',function(e){if(e.button)return;g={x:e.clientX,m:e.pointerType==='mouse'};c.setPointerCapture(e.pointerId);if(g.m)va(e)});
+c.addEventListener('pointermove',function(e){if(!g)return;if(!g.m&&Math.abs(e.clientX-g.x)>5)g.m=true;if(g.m)va(e)});
+c.addEventListener('pointerup',function(e){if(g)va(e);g=null});c.addEventListener('pointercancel',function(){g=null});
+c.addEventListener('keydown',function(e){var k={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,Home:-100,End:100}[e.key];if(k){e.preventDefault();regle(v+k)}});
+function taille(){var h=s.offsetHeight,w=innerWidth,H,b;if(w<=860){b=h-t.offsetHeight-Math.max(22,h*.04);H=Math.min((Math.min(w,520)-40)/.8,b-28);var o=parseFloat(s.querySelector('.pas[data-p="2"]').style.paddingTop)||0;s.style.setProperty('--cp',Math.max(o,H+28)+'px')}else H=Math.min(h*.82,760,(w*.46-20)/.8);s.style.setProperty('--ch',Math.round(H)+'px');s.style.setProperty('--cw',Math.round(H*.8)+'px')}
+function etat(){var on=p.style.visibility==='visible';if(on&&!s.classList.contains('cvon'))taille();s.classList.toggle('cvon',on)}
+var f=0;function images(){if(f)return;f=1;var i=c.querySelectorAll('.im');i[0].style.backgroundImage='url(%UVIDE%)';i[1].style.backgroundImage='url(%UPLEINE%)'}
+addEventListener('scroll',images,{passive:true,once:true});if(scrollY>0)images();
+new MutationObserver(etat).observe(p,{attributes:true,attributeFilter:['style']});addEventListener('resize',function(){requestAnimationFrame(taille)});if(document.fonts)document.fonts.ready.then(taille);regle(8);taille();etat()})();
+</script>
+HTML;
+	echo str_replace(array('%UVIDE%', '%UPLEINE%'), array($u . 'saj-n-after-blank.webp', $u . 'saj-n-after.webp'), $html);
+}, 99);
