@@ -1,0 +1,57 @@
+/* SAJ - /inside/ plus courte : la courbe, les jeux et « Also inside » passent au-dessus de « Flip through it », 3 blocs en moins, fonds sans coupure. 26/12/2026. Retour arrière : désactiver ce snippet, puis vider le cache. */
+add_filter('elementor/frontend/the_content', function ($h) {
+	if (!is_page(1727)) return $h;
+	$p = array();
+	foreach (array('4b177d7', 'bacb488', 'e5feba5', '4f9b026', 'b7cc251', 'c1cf422', '88b1510', '7d57db9') as $id) {
+		if (preg_match_all('/<div\s[^>]*data-id="' . $id . '"/', $h, $m, PREG_OFFSET_CAPTURE) !== 1) return $h;
+		$p[] = $m[0][0][1];
+	}
+	$t = $p; sort($t);
+	if ($t !== $p) return $h;
+	list($flip, $rangs, $x1, $x2, $x3, $courbe, $aussi, $questions) = $p;
+	$css = <<<'CSS'
+<style id="saj-inside-ordre">
+html body .elementor-element-bacb488.e-con{padding-top:72px!important;padding-bottom:0!important}
+html body .elementor-element-88b1510.e-con{padding-top:56px!important;padding-bottom:40px!important}
+html body .elementor-element-88b1510 .chips{margin-top:20px!important}
+html body .elementor-element-7d57db9.e-con{padding-top:48px!important}
+.sj-curve{box-sizing:border-box}
+@media(min-width:861px){
+html body .elementor-element-bacb488.e-con{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px!important;align-items:start}
+html body .elementor-element-bacb488>.sj-row{display:flex!important;flex-direction:column!important;gap:22px!important;margin:0!important;padding:0!important;width:100%!important;max-width:none!important;align-items:stretch!important}
+html body .elementor-element-bacb488>.sj-row>*{width:100%!important;max-width:none!important;order:0!important}
+html body .elementor-element-bacb488 .sj-feat img,html body .elementor-element-bacb488 .sj-curve{width:100%!important;height:auto!important;aspect-ratio:1160/760;object-fit:cover}
+html body .elementor-element-bacb488 .sj-h3 h3{font-size:22px!important;line-height:1.25!important}
+}
+@media(max-width:860px){
+html body .elementor-element-bacb488.e-con{gap:28px!important}
+html body .elementor-element-bacb488>.sj-row{display:grid!important;grid-template-columns:42% minmax(0,1fr)!important;gap:16px!important;align-items:center!important;margin:0!important;padding:0!important}
+html body .elementor-element-bacb488>.sj-row>*{width:100%!important;order:0!important;min-width:0}
+html body .elementor-element-bacb488 .sj-h3 h3{font-size:18px!important;line-height:1.25!important}
+html body .elementor-element-bacb488 .sj-p p{font-size:14.5px!important;line-height:1.45!important;margin:0!important}
+html body .elementor-element-bacb488 .sj-feat,html body .elementor-element-bacb488 .sj-curve{border-radius:14px!important}
+html body .elementor-element-bacb488 .sj-curve{padding:6px!important}
+html body .elementor-element-88b1510 .chips{gap:8px!important}
+html body .elementor-element-88b1510 .chip{font-size:13.5px!important;padding:8px 12px!important}
+}
+html body .elementor-element-bacb488 .li{display:none!important}
+html body .elementor-element-bacb488>.sj-row{min-height:0!important}
+html body .elementor-element-bacb488>.sj-row>*{flex:0 0 auto!important;height:auto!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;justify-content:flex-start!important}
+html body .elementor-element-bacb488 .sj-feat,html body .elementor-element-bacb488 .sj-curve{height:auto!important;min-height:0!important;aspect-ratio:1160/760}
+html body .elementor-element-bacb488 .sj-feat img{width:100%!important;height:100%!important;aspect-ratio:auto;object-fit:cover}
+html body .elementor-element-bacb488 .sj-col{gap:10px!important}
+html body .elementor-element-bacb488 .sj-curve{display:grid;place-items:center}
+@media(max-width:860px){html body .elementor-element-88b1510.e-con{padding-top:48px!important;gap:18px!important}}
+@media(min-width:861px){html body .elementor-element-bacb488>.sj-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start}html body .elementor-element-88b1510.e-con{padding-bottom:64px!important}}
+/* Fonds continus : bleu clair, blanc, lavande, blanc, bleu clair. Peints bord à bord. */
+html body #s3-journal .trois{background:linear-gradient(#effafc,#f7fcfe 35%,#fff 75%)!important}
+html body .elementor-element-bacb488.e-con{border-image:linear-gradient(#fff,#fdfcff) fill 0//0 100vw}
+html body .elementor-element-88b1510.e-con{border-image:linear-gradient(#fdfcff,#f6f2fe) fill 0//0 100vw}
+html body #flip{background:linear-gradient(#f6f2fe,#f5f1fe 50%,#f6f2fe)!important}
+html body .elementor-element-7d57db9.e-con{border-image:linear-gradient(#f6f2fe,#fff 30%) fill 0//0 100vw}
+html body .elementor-element-bacb488.e-con{position:relative;z-index:1}
+@media(min-width:861px){html body .elementor-element-bacb488.e-con{width:100%!important;max-width:1256px!important;margin-left:auto!important;margin-right:auto!important;align-self:center}}
+</style>
+CSS;
+	return $css . substr($h, 0, $flip) . substr($h, $rangs, $x1 - $rangs) . substr($h, $courbe, $questions - $courbe) . substr($h, $flip, $rangs - $flip) . substr($h, $questions);
+}, 110);
