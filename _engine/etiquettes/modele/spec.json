@@ -1,0 +1,73 @@
+{
+ "slug": "long-distance-love",
+ "cover": {
+  "photo": "photos/couple.jpg",
+  "at": "tl",
+  "title": [
+   "Long distance love",
+   "during Erasmus?"
+  ]
+ },
+ "slides": [
+  {
+   "photo": "photos/appel.jpg",
+   "at": "bottom",
+   "title": [
+    "Send them photos",
+    "of normal days"
+   ],
+   "small": "The flat, the tram, the bakery."
+  },
+  {
+   "photo": "photos/bus.jpg",
+   "at": "top",
+   "title": [
+    "Send voice notes",
+    "on the bus home"
+   ],
+   "small": "They hear your new city too."
+  },
+  {
+   "photo": "photos/petitdej.jpg",
+   "at": "bottom",
+   "title": [
+    "Plan a video call",
+    "over breakfast"
+   ],
+   "small": "Two real calls a week are enough."
+  },
+  {
+   "photo": "photos/gare.jpg",
+   "at": "bottom",
+   "title": [
+    "Book their visit",
+    "before you leave"
+   ],
+   "small": "Pick a week without exams."
+  },
+  {
+   "photo": "photos/tel.jpg",
+   "at": "top",
+   "title": [
+    "You miss them?",
+    "Tell them today"
+   ],
+   "small": "“I miss you. Can we call tonight?”"
+  }
+ ],
+ "end": {
+  "photo": "photos/cafe.jpg",
+  "title": [
+   "Your love can",
+   "survive Erasmus"
+  ],
+  "small": "The full guide is on our blog.",
+  "cta": "link",
+  "label": "Link in bio"
+ },
+ "captions": {
+  "instagram": "One of you leaves, the other one stays 💌\n\nAgree on two calls a week, send voice notes from the bus, and book the first visit before you go.\n\nWho are you leaving at home this semester? 👇🏻\n\n#erasmus #studyabroad #longdistancerelationship #exchangestudent #studyabroadjournal",
+  "tiktok_title": "Your love stays home, you go on Erasmus",
+  "tiktok": "Five small habits that keep you close while you are away. Who are you leaving at home? 👇🏻 The full guide is on our blog, link in bio.\n\n#erasmus #studyabroad #longdistance #exchangestudent #studyabroadjournal"
+ }
+}

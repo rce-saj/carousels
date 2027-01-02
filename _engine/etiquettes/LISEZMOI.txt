@@ -1,0 +1,14 @@
+LABEL STYLE ENGINE (real photo + white label + gradient label). Validated look of Sullivan, 25/12/2026 to 02/01/2027.
+  node _engine/etiquettes/render.js spec.json OUT     writes OUT/ig/01.png... and OUT/tt/01.jpg...
+  python3 _engine/controle/controle.py OUT/ig          (then OUT/tt) measures the finished images
+Exit code 0 = passes. Exit code 1 = fix the spec and render again. Never edit render.js, never draw a slide another way.
+Needs Node with playwright, python3 with pillow; the check needs: pip install --break-system-packages numpy opencv-python-headless rapidocr-onnxruntime
+
+SPEC (full example: modele/spec.json; photo paths are relative to the spec)
+ cover   photo, title [white line, gradient line], at "tl" | "tr" | "bl", nologo true when the journal is in the photo
+ slides  3 to 7, ONE idea each: photo, title [2 lines], small (one short line, max about 38 characters), at "top" | "bottom"
+ end     photo, title [2 lines], small, cta "link" | "save" | "comment" | "send", label
+ photo framing on any image: x and y from 0 to 1 (which part is kept), zoom (1 = none), flip true; "tt":{...} changes a field on TikTok only
+ captions instagram, tiktok_title, tiktok
+The engine places the title, the logo and the end label by itself and refuses: lines of different widths, text too long, two calls to action,
+numbers used as titles, dashes, emoji on images, yellow hand emoji, more than 5 hashtags, TikTok title repeated in the description, same photo twice.

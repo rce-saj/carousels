@@ -1,0 +1,13 @@
+CONTRÔLE AUTOMATIQUE DES CARROUSELS (02/01/2027)
+Décidé par le coordinateur, Sullivan n'a pas encore répondu. Aucune consigne d'agent ne s'en sert. Pour le retirer : supprimer ce dossier.
+
+pip install numpy opencv-python-headless rapidocr-onnxruntime
+python3 controle.py DOSSIER_DU_CARROUSEL     (le dossier qui contient insta/ et tiktok/ ; copier d'abord les images en local, c'est plus rapide)
+Il lit les images finies et ne les modifie jamais.
+ERREUR = à corriger avant de montrer. À VOIR = à regarder, ne bloque pas.
+
+ERREUR : taille, marges haut et côté inégales (ou pas 98/80), titre qui saute d'une image à l'autre, 2e ligne très courte, mot ou logo sous l'icône d'Insta, haut du logo pas à la hauteur du titre (couverture Insta), logo collé au titre, titre numéroté, pas d'appel à l'action à la fin, logo de fin pas en haut à droite.
+Seuils marqués * dans le code : choisis par Claude.
+
+LIMITES : style à deux étiquettes (blanche + dégradée) seulement ; les autres images sortent « non trouvé ». Il ne juge ni le sens, ni la photo, ni les fautes, ni la grille entre voisins. Il ne remplace pas l'œil.
+Essayé le 02/01 : 6 pannes fabriquées, toutes vues ; « Which room is a scam » (validé le 28/12) passe ; « Cold room » (validé le 25/12, avant les règles de marges égales et d'icône) est refusé pour ces deux règles.
